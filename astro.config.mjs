@@ -3,17 +3,11 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import searchIgnoreHeadings from './src/plugins/search-ignore-headings.mjs';
+import { permulaan } from './src/permulaan.mjs';
 
 /** Build sidebar links under `docs/<dir>/` in the given order. */
 const pages = (dir, slugs) => slugs.map((s) => `docs/${dir ? `${dir}/` : ''}${s}`);
 
-const permulaan = [
-	'logmasuk-emel',
-	'logmasuk-mygovuc',
-	'logmasuk-kalipertama',
-	'penetapan-2fa',
-	'permohonan-tetapan-semula-2fa',
-];
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,9 +16,8 @@ export default defineConfig({
 	},
 	redirects: {
 		'/': '/docs/rumusan',
-		'/start': '/docs/permulaan/logmasuk-emel',
-		// Old /start/* URLs from the Fumadocs site
-		...Object.fromEntries(permulaan.map((s) => [`/start/${s}`, `/docs/permulaan/${s}`])),
+		// /start/* is a standalone login & 2FA section (src/pages/start/), as on the legacy site
+		'/start': '/start/logmasuk-emel',
 	},
 	integrations: [
 		starlight({

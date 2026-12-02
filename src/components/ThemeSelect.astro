@@ -1,38 +1,42 @@
 ---
 // Light theme only, so the theme switcher's slot (header + mobile menu footer)
 // holds a link back to the MyBelanjawan app instead.
-import { Icon } from '@astrojs/starlight/components';
-
 const APP_URL = 'https://app.mybelanjawan.gov.my';
 ---
 
 <a class="app-link" href={APP_URL}>
 	Buka MyBelanjawan
-	<Icon name="external" size="1rem" />
+	<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
 </a>
 
 <style>
-	/* MYDS primary button, small */
+	/* button-primary: 36px, 10px radius, MYDS blue */
 	.app-link {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.375rem;
-		padding: 0.375rem 0.75rem;
-		border-radius: var(--myds-radius);
-		background-color: var(--sl-color-accent);
+		gap: 6px;
+		height: 36px;
+		padding: 0 14px;
+		border-radius: var(--myb-r-md);
+		background-color: var(--myb-primary);
 		color: #ffffff;
-		font-size: 0.875rem;
+		font-size: 14px;
 		font-weight: 500;
-		line-height: 1.25rem;
 		text-decoration: none;
 		white-space: nowrap;
-		box-shadow: var(--myds-shadow-button);
+		box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.07);
 		transition: background-color 150ms;
 	}
 
-	.app-link:hover,
-	.app-link:focus-visible {
-		background-color: var(--sl-color-accent-high);
+	.app-link:hover {
+		background-color: var(--myb-primary-deep);
 		color: #ffffff;
+	}
+
+	.app-link:focus-visible {
+		background-color: var(--myb-primary-deep);
+		color: #ffffff;
+		border-radius: var(--myb-r-md);
+		box-shadow: var(--myb-focus);
 	}
 </style>

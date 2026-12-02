@@ -1,0 +1,29 @@
+---
+// Header on the desk, on the same three columns as the page: the lockup over the
+// sidebar, the search field over the sheet, the app button over the contents.
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+---
+
+<div class="myb-header">
+	<div class="title-wrapper sl-flex">
+		<SiteTitle />
+	</div>
+	<div class="search-wrapper sl-flex print:hidden">
+		<Search />
+	</div>
+	<div class="app-wrapper sl-hidden md:sl-flex print:hidden">
+		<ThemeSelect />
+	</div>
+</div>
+
+<script>
+	// The header gets its shadow once the page has scrolled at all.
+	const header = document.querySelector('header.header');
+	if (header) {
+		const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 0);
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+	}
+</script>

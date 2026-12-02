@@ -1,0 +1,50 @@
+---
+// A trimmed SidebarSublist: links, and groups as <details> that are open when they hold
+// the current page (or aren't collapsed). Section titles are drawn by Sidebar.astro.
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+
+type Entry = {
+	type: 'link' | 'group';
+	label: string;
+	href?: string;
+	isCurrent?: boolean;
+	collapsed?: boolean;
+	entries?: Entry[];
+	attrs?: Record<string, unknown>;
+};
+
+interface Props {
+	sublist: Entry[];
+	nested?: boolean;
+}
+
+const { sublist, nested = false } = Astro.props;
+
+const hasCurrent = (group: Entry): boolean =>
+	(group.entries ?? []).some((e) => (e.type === 'link' ? e.isCurrent : hasCurrent(e)));
+---
+
+<ul class:list={['myb-nav', { 'myb-nav--nested': nested }]}>
+	{
+		sublist.map((entry) => (
+			<li>
+				{entry.type === 'link' ? (
+					<a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined} {...entry.attrs}>
+						<span>{entry.label}</span>
+					</a>
+				) : (
+					<details open={hasCurrent(entry) || !entry.collapsed}>
+						<summary>
+							<span>{entry.label}</span>
+							<svg class="myb-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="m9 6 6 6-6 6" />
+							</svg>
+						</summary>
+						<SidebarRestorePoint />
+						<Astro.self sublist={entry.entries ?? []} nested />
+					</details>
+				)}
+			</li>
+		))
+	}
+</ul>

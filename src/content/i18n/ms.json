@@ -30,6 +30,7 @@
 
 	"pagefind.clear_search": "Kosongkan",
 	"pagefind.load_more": "Papar lebih banyak hasil",
+	"pagefind.placeholder": "Cari dalam panduan",
 	"pagefind.search_label": "Cari dalam panduan",
 	"pagefind.filters_label": "Penapis",
 	"pagefind.zero_results": "Tiada hasil untuk [SEARCH_TERM]",

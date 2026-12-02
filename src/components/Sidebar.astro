@@ -1,0 +1,46 @@
+---
+// Sidebar: each top-level group is a non-collapsible section (icon tile + title) with
+// its pages and groups indented beneath it. Open-state persistence is Starlight's own.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarNav from './SidebarNav.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+
+/** 15px stroke icons for the five sections, keyed by label. */
+const svg = (body: string) =>
+	`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${body}</svg>`;
+const ICONS: Record<string, string> = {
+	'Panduan Permulaan': svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>'),
+	'Urusan Admin': svg('<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 11l1.5 1.5L21.5 9"/>'),
+	'Perancangan Belanjawan': svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/>'),
+	'Penjanaan Dokumen': svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+	'Pelaporan dan Pemantauan': svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+};
+---
+
+<SidebarPersister>
+	<ul class="myb-sections">
+		{
+			sidebar.map((entry) =>
+				entry.type === 'group' ? (
+					<li class="myb-section">
+						<div class="myb-section__head">
+							{ICONS[entry.label] && <span class="myb-section__icon" set:html={ICONS[entry.label]} />}
+							<span class="myb-section__title">{entry.label}</span>
+						</div>
+						<SidebarNav sublist={entry.entries} />
+					</li>
+				) : (
+					<li class="myb-section">
+						<SidebarNav sublist={[entry]} />
+					</li>
+				),
+			)
+		}
+	</ul>
+</SidebarPersister>
+
+<div class="mobile-preferences-foot md:sl-hidden">
+	<MobileMenuFooter />
+</div>

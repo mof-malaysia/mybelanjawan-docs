@@ -60,13 +60,6 @@
 	--sl-text-h3: 1.125rem;
 	--sl-text-h4: 1rem;
 	--sl-text-h5: 1rem;
-
-	/* Legacy aliases still used by rules further down; each section moves to --myb-* in its step */
-	--myds-radius-sm: var(--myb-r-sm);
-	--myds-radius: 8px;
-	--myds-radius-lg: var(--myb-r-lg);
-	--myds-shadow-button: var(--myb-shadow-raised);
-	--myds-card-shadow: var(--myb-shadow-sheet);
 }
 
 @media (min-width: 50em) {
@@ -101,18 +94,6 @@
 	--sl-color-hairline: transparent;
 	--sl-color-hairline-shade: transparent;
 
-	--myds-info-bg: var(--myb-note-wash);
-	--myds-info-border: var(--myb-note-line);
-	--myds-info-txt: var(--myb-note-ink);
-	--myds-success-bg: var(--myb-success-wash);
-	--myds-success-border: var(--myb-success-line);
-	--myds-success-txt: var(--myb-success-ink);
-	--myds-warning-bg: var(--myb-caution-wash);
-	--myds-warning-border: var(--myb-caution-line);
-	--myds-warning-txt: var(--myb-caution-ink);
-	--myds-danger-bg: var(--myb-danger-wash);
-	--myds-danger-border: var(--myb-danger-line);
-	--myds-danger-txt: var(--myb-danger-ink);
 }
 
 /* ---------- Base ---------- */
@@ -332,7 +313,6 @@ html[data-has-toc] {
 }
 
 @media (min-width: 50em) {
-	:root[data-has-sidebar] .header,
 	.header {
 		padding-inline: var(--myb-edge);
 	}

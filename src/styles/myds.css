@@ -627,7 +627,6 @@ h1#_top {
 
 /* ---------- Content: a filled-in form ---------- */
 .sl-markdown-content {
-	counter-reset: section;
 	color: var(--myb-ink-body);
 }
 
@@ -668,12 +667,10 @@ h1#_top {
 	padding: 2px 6px;
 }
 
-/* Section headings: each h2 is lettered A, B, C. The letter is generated content, so it
-   stays out of the contents list and out of search. */
+/* Section headings */
 .sl-markdown-content .sl-heading-wrapper.level-h2 {
 	max-width: var(--myb-measure);
 	margin: 56px 0 16px;
-	counter-increment: section;
 }
 /* The anchor link sits at the end of the heading, out of the flow, so the text gets the full measure */
 .sl-markdown-content .sl-heading-wrapper:is(.level-h2, .level-h3) {
@@ -688,25 +685,7 @@ h1#_top {
 	margin-top: 0;
 }
 .sl-markdown-content .sl-heading-wrapper.level-h2 h2 {
-	display: flex;
-	align-items: flex-start;
-	gap: 12px;
 	margin: 0;
-}
-.sl-markdown-content .sl-heading-wrapper.level-h2 h2::before {
-	content: counter(section, upper-alpha);
-	flex: none;
-	display: grid;
-	place-items: center;
-	box-sizing: content-box;
-	min-width: 28px;
-	height: 26px;
-	margin-top: 3px;
-	padding: 0 8px;
-	border-radius: 8px;
-	background: var(--myb-primary-wash);
-	color: var(--myb-primary-deep);
-	font: 600 13px / 1 var(--myb-font);
 }
 .sl-markdown-content .sl-heading-wrapper.level-h3 {
 	max-width: var(--myb-measure);
@@ -727,12 +706,6 @@ h1#_top {
 @media (max-width: 49.99em) {
 	.sl-markdown-content .sl-heading-wrapper.level-h2 {
 		margin-top: 44px;
-	}
-	.sl-markdown-content .sl-heading-wrapper.level-h2 h2 {
-		gap: 10px;
-	}
-	.sl-markdown-content .sl-heading-wrapper.level-h2 h2::before {
-		margin-top: 1px;
 	}
 }
 

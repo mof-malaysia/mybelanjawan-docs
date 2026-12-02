@@ -38,6 +38,7 @@ export default defineConfig({
 				MobileMenuToggle: './src/components/MobileMenuToggle.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				PageTitle: './src/components/PageTitle.astro',
+				Sidebar: './src/components/Sidebar.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				TwoColumnContent: './src/components/TwoColumnContent.astro',

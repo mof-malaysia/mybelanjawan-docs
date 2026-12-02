@@ -464,31 +464,149 @@ site-search button[data-open-modal] kbd kbd {
 	}
 }
 
-/* ---------- Sidebar (budgetmaster nav: rounded-lg, text-sm, font-medium) ---------- */
-#starlight__sidebar .top-level > li > details > summary .large {
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: var(--sl-color-white);
+/* ---------- Sidebar: on the desk, sections with icon tiles ---------- */
+.sidebar-content {
+	padding: 8px 4px 32px 0;
+	gap: 0;
+}
+.sidebar-pane {
+	scrollbar-width: thin;
+	scrollbar-color: var(--myb-divider-soft) transparent;
 }
 
-/* Nested groups (e.g. Kerangka Prestasi) read as links, not as bigger headings */
-#starlight__sidebar .top-level > li > details > ul details > summary .large {
-	font-size: 0.875rem;
+.myb-sections,
+.myb-nav {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.myb-section {
+	margin-top: 24px;
+}
+.myb-section:first-child {
+	margin-top: 8px;
+}
+.myb-section__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 8px 4px;
+}
+.myb-section__icon {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 8px;
+	background: var(--myb-sheet);
+	color: var(--myb-ink-body);
+	box-shadow: var(--myb-ring);
+}
+.myb-section__title {
+	color: var(--myb-ink);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+/* Items hang under the section title */
+.myb-section > .myb-nav {
+	margin-inline-start: 28px;
+}
+.myb-nav li {
+	overflow-wrap: anywhere;
+}
+.myb-nav a,
+.myb-nav summary {
+	position: relative;
+	display: block;
+	padding: 6px 12px;
+	border-radius: var(--myb-r-md);
+	color: var(--myb-ink-body);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+.myb-nav a:hover,
+.myb-nav summary:hover {
+	background: rgb(255 255 255 / 0.6);
+	color: var(--myb-ink);
+}
+.myb-nav summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
 	font-weight: 500;
-	color: var(--sl-color-gray-2);
+	list-style: none;
+	user-select: none;
+}
+.myb-nav summary::marker,
+.myb-nav summary::-webkit-details-marker {
+	display: none;
+}
+.myb-caret {
+	flex: none;
+	color: var(--myb-ink-muted);
+	transition: transform 150ms;
+}
+.myb-nav details[open] > summary .myb-caret {
+	transform: rotate(90deg);
 }
 
-#starlight__sidebar a {
-	border-radius: var(--myds-radius);
-	font-size: 0.875rem;
+/* Pages inside a group: a small bullet on the first line, muted text */
+.myb-nav--nested {
+	margin-bottom: 4px;
+}
+.myb-nav--nested a {
+	padding-inline-start: 24px;
+	color: var(--myb-ink-muted);
+}
+.myb-nav--nested a:hover {
+	color: var(--myb-ink);
+}
+.myb-nav--nested a::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 12px;
+	top: 14px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--myb-bullet);
 }
 
-#starlight__sidebar a[aria-current='page'],
-#starlight__sidebar a[aria-current='page']:hover,
-#starlight__sidebar a[aria-current='page']:focus {
-	background-color: var(--sl-color-accent-low);
-	color: var(--myds-info-txt);
+/* Current page: a white raised pill, with a blue dot */
+.myb-nav a[aria-current='page'],
+.myb-nav a[aria-current='page']:hover {
+	background: var(--myb-sheet);
+	color: var(--myb-primary-deep);
 	font-weight: 600;
+	box-shadow: var(--myb-shadow-raised);
+}
+.myb-nav a[aria-current='page']:focus-visible {
+	box-shadow: var(--myb-shadow-raised), var(--myb-focus);
+}
+.myb-nav a[aria-current='page']::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: -2px;
+	top: 50%;
+	width: 6px;
+	height: 6px;
+	margin-top: -3px;
+	border-radius: 50%;
+	background: var(--myb-primary);
+}
+.myb-nav--nested a[aria-current='page']::before {
+	inset-inline-start: 11px;
+	top: 14px;
+	margin-top: 0;
+	transform: translateY(-1px);
 }
 
 /* ---------- Sheet header: breadcrumb and title ---------- */
@@ -555,6 +673,16 @@ h1#_top {
 	max-width: var(--myb-measure);
 	margin: 56px 0 16px;
 	counter-increment: section;
+}
+/* Heading and anchor link share a line instead of stacking */
+.sl-markdown-content .sl-heading-wrapper:is(.level-h2, .level-h3) {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+.sl-markdown-content .sl-heading-wrapper .sl-anchor-link {
+	flex: none;
+	margin-top: 4px;
 }
 .sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
 	margin-top: 0;

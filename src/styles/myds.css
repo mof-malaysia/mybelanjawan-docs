@@ -717,42 +717,112 @@ h1#_top {
 	box-shadow: var(--myb-ring);
 }
 
-/* ---------- Asides → MYDS callouts (bordered, tinted, rounded) ---------- */
+/* ---------- Callouts: tinted ground, full tinted border, stroke icon ---------- */
 .starlight-aside {
-	border: 1px solid var(--sl-color-asides-border);
-	border-radius: var(--myds-radius);
-	padding: 0.875rem 1rem;
-	color: var(--sl-color-gray-2);
-}
-
-.starlight-aside--note {
-	--sl-color-asides-text-accent: var(--myds-info-txt);
-	--sl-color-asides-border: var(--myds-info-border);
-	background-color: var(--myds-info-bg);
+	--aside-wash: var(--myb-note-wash);
+	--aside-line: var(--myb-note-line);
+	--aside-ink: var(--myb-note-ink);
+	--aside-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5m0-8v.01'/%3E%3C/svg%3E");
+	margin: 0 0 24px;
+	padding: 14px 16px;
+	border: 1px solid var(--aside-line);
+	border-radius: var(--myb-r-lg);
+	background: var(--aside-wash);
+	color: var(--myb-ink-body);
+	font-size: 15px;
+	line-height: 1.6;
 }
 .starlight-aside--tip {
-	--sl-color-asides-text-accent: var(--myds-success-txt);
-	--sl-color-asides-border: var(--myds-success-border);
-	background-color: var(--myds-success-bg);
+	--aside-wash: var(--myb-success-wash);
+	--aside-line: var(--myb-success-line);
+	--aside-ink: var(--myb-success-ink);
+	--aside-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E");
 }
 .starlight-aside--caution {
-	--sl-color-asides-text-accent: var(--myds-warning-txt);
-	--sl-color-asides-border: var(--myds-warning-border);
-	background-color: var(--myds-warning-bg);
+	--aside-wash: var(--myb-caution-wash);
+	--aside-line: var(--myb-caution-line);
+	--aside-ink: var(--myb-caution-ink);
+	--aside-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.5 20h19z'/%3E%3Cpath d='M12 10v4m0 3v.01'/%3E%3C/svg%3E");
 }
 .starlight-aside--danger {
-	--sl-color-asides-text-accent: var(--myds-danger-txt);
-	--sl-color-asides-border: var(--myds-danger-border);
-	background-color: var(--myds-danger-bg);
+	--aside-wash: var(--myb-danger-wash);
+	--aside-line: var(--myb-danger-line);
+	--aside-ink: var(--myb-danger-ink);
+	--aside-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z'/%3E%3Cpath d='M12 8v4m0 4v.01'/%3E%3C/svg%3E");
 }
 
 .starlight-aside__title {
-	font-size: 0.9375rem;
+	gap: 10px;
+	color: var(--aside-ink);
+	font-size: 15px;
 	font-weight: 600;
+	line-height: 24px;
+}
+/* Starlight's filled icons are swapped for the stroke set */
+.starlight-aside__icon {
+	display: none;
+}
+.starlight-aside__title::before {
+	content: '';
+	flex: none;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: var(--aside-icon) center / contain no-repeat;
+	mask: var(--aside-icon) center / contain no-repeat;
+}
+.starlight-aside .outcome__icon {
+	flex: none;
+}
+.starlight-aside.outcome .starlight-aside__title::before {
+	content: none;
+}
+.starlight-aside__title + .starlight-aside__content {
+	margin-top: 4px;
+}
+.starlight-aside__content a {
+	color: var(--myb-primary-deep);
+}
+.sl-markdown-content .starlight-aside__content > :not(:last-child) {
+	margin-bottom: 8px;
 }
 
-.starlight-aside__icon {
-	font-size: 1.25em;
+/* Lists in callouts keep native decimals (no step tiles) */
+.starlight-aside :is(ol, ul) {
+	margin: 0;
+	padding-inline-start: 24px;
+}
+.starlight-aside ol {
+	list-style: decimal;
+}
+.starlight-aside li + li {
+	margin-top: 6px;
+}
+
+/* Outcome: title and text on one line */
+.starlight-aside.outcome {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+.starlight-aside.outcome .starlight-aside__title {
+	flex: none;
+}
+.starlight-aside.outcome .starlight-aside__title + .starlight-aside__content {
+	flex: 1;
+	min-width: 0;
+	margin-top: 0;
+	color: var(--myb-ink);
+	line-height: 24px;
+}
+/* After the steps, the Outcome lines up with the step text */
+.sl-markdown-content ol + .starlight-aside {
+	margin-inline-start: var(--myb-step-col);
+}
+@media (max-width: 49.99em) {
+	:root {
+		--myb-step-col: 36px;
+	}
 }
 
 /* ---------- Link cards → MYDS cards ---------- */

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
+import procedureFields from './src/plugins/procedure-fields.mjs';
 import searchIgnoreHeadings from './src/plugins/search-ignore-headings.mjs';
 import { permulaan } from './src/permulaan.mjs';
 
@@ -12,7 +13,7 @@ const pages = (dir, slugs) => slugs.map((s) => `docs/${dir ? `${dir}/` : ''}${s}
 // https://astro.build/config
 export default defineConfig({
 	markdown: {
-		processor: satteri({ hastPlugins: [searchIgnoreHeadings()] }),
+		processor: satteri({ hastPlugins: [searchIgnoreHeadings(), procedureFields()] }),
 	},
 	redirects: {
 		'/': '/docs/rumusan',

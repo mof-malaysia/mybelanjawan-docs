@@ -49,7 +49,6 @@
 	--myb-step-col: 40px;
 
 	--myb-font: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
-	--myb-font-wordmark: 'Poppins', ui-sans-serif, system-ui, sans-serif;
 
 	/* Starlight */
 	--sl-font: var(--myb-font);
@@ -68,7 +67,6 @@
 	--myds-radius-lg: var(--myb-r-lg);
 	--myds-shadow-button: var(--myb-shadow-raised);
 	--myds-card-shadow: var(--myb-shadow-sheet);
-	--myds-font-heading: var(--myb-font-wordmark);
 }
 
 @media (min-width: 50em) {
@@ -194,6 +192,9 @@ mobile-starlight-toc .dropdown {
 /* ---------- Shell: desk, one sheet, three centred columns ---------- */
 :root {
 	--sl-nav-height: 3.75rem;
+	--sl-nav-pad-x: 0.75rem;
+	--sl-nav-gap: 0.5rem;
+	--sl-menu-button-size: 2.5rem;
 	--sl-sidebar-width: 18rem; /* 288px */
 	--sl-mobile-toc-height: 0rem;
 	--myb-col-toc: 208px;
@@ -300,6 +301,156 @@ html[data-has-toc] {
 .main-pane .sl-container {
 	max-width: none;
 	margin-inline: 0;
+}
+
+/* ---------- Header: on the desk, same grid as the page ---------- */
+.header {
+	background: var(--myb-desk);
+	transition: box-shadow 200ms;
+}
+.header[data-scrolled] {
+	box-shadow: var(--myb-shadow-header);
+}
+
+.myb-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sl-nav-gap);
+	height: 100%;
+}
+.myb-header .title-wrapper {
+	overflow: clip;
+	padding: 4px;
+	margin: -4px;
+	min-width: 0;
+}
+.myb-header .search-wrapper {
+	flex: none;
+}
+
+@media (min-width: 50em) {
+	:root[data-has-sidebar] .header,
+	.header {
+		padding-inline: var(--myb-edge);
+	}
+	.myb-header {
+		display: grid;
+		grid-template-columns: var(--sl-sidebar-width) minmax(0, 1fr) auto;
+		column-gap: var(--myb-gap);
+	}
+	.myb-header .search-wrapper {
+		flex: initial;
+		min-width: 0;
+	}
+	.myb-header .app-wrapper {
+		justify-content: flex-end;
+	}
+}
+
+@media (min-width: 72em) {
+	html[data-has-toc] .myb-header {
+		grid-template-columns: var(--sl-sidebar-width) minmax(0, 800px) var(--myb-col-toc);
+	}
+}
+
+/* Search field (Starlight's button): white, 40px, ring, "Cari" + Ctrl K */
+site-search button[data-open-modal] {
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--myb-r-lg);
+	background: var(--myb-sheet);
+	color: var(--myb-ink);
+	font-size: 14px;
+	box-shadow: var(--myb-ring);
+}
+site-search button[data-open-modal]:focus-visible {
+	box-shadow: var(--myb-ring), var(--myb-focus);
+	border-radius: var(--myb-r-lg);
+}
+@media (min-width: 50em) {
+	site-search button[data-open-modal] {
+		justify-content: flex-start;
+		gap: 10px;
+		width: 100%;
+		max-width: 440px;
+		padding: 0 8px 0 12px;
+		border: 0;
+		background: var(--myb-sheet);
+		color: var(--myb-ink-muted);
+		box-shadow: var(--myb-ring), 0 1px 2px rgb(15 23 42 / 0.04);
+		transition: box-shadow 150ms;
+	}
+	site-search button[data-open-modal]:hover {
+		border: 0;
+		color: var(--myb-ink-muted);
+		box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12), 0 1px 2px rgb(15 23 42 / 0.06);
+	}
+	site-search button[data-open-modal]:focus-visible {
+		box-shadow: var(--myb-ring), var(--myb-focus);
+	}
+}
+site-search button[data-open-modal] svg {
+	width: 16px;
+	height: 16px;
+}
+@media (max-width: 49.99em) {
+	site-search button[data-open-modal] svg {
+		width: 18px;
+		height: 18px;
+		color: var(--myb-ink);
+	}
+}
+site-search button[data-open-modal] kbd {
+	gap: 4px;
+	font: 500 12px / 1 var(--myb-font);
+	color: var(--myb-ink-muted);
+}
+site-search button[data-open-modal] kbd kbd {
+	padding: 4px 6px;
+	border-radius: var(--myb-r-sm);
+	background: var(--myb-desk);
+}
+
+/* Skip link */
+.sl-skip-link:focus {
+	border-radius: var(--myb-r-md);
+	background: var(--myb-primary);
+	color: #ffffff;
+	font-weight: 500;
+	box-shadow: var(--myb-focus);
+}
+
+/* Phone menu: the sidebar fills the screen on the desk, the app link at its foot */
+@media (max-width: 49.99em) {
+	.sidebar-pane {
+		background: var(--myb-desk);
+	}
+	.sidebar-content {
+		padding: 4px var(--myb-gap) 0;
+		gap: 0;
+	}
+}
+.mobile-preferences-foot {
+	position: sticky;
+	bottom: 0;
+	margin-top: auto;
+	padding: 12px 0 16px;
+	background: linear-gradient(transparent, var(--myb-desk) 12px);
+}
+.mobile-preferences {
+	border: 0;
+	padding: 0;
+	justify-content: stretch;
+}
+.mobile-preferences a.app-link {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	height: 44px;
 }
 
 /* ---------- Motion: colour, shadow and chevron rotation only ---------- */

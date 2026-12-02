@@ -33,6 +33,8 @@ export default defineConfig({
 			// Docs title lockup, search section metadata, light theme only
 			components: {
 				Head: './src/components/Head.astro',
+				Header: './src/components/Header.astro',
+				MobileMenuToggle: './src/components/MobileMenuToggle.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',

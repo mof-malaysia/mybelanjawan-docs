@@ -1,0 +1,24 @@
+---
+// Breadcrumb (the page's sidebar section and group) above the page title.
+import { sidebarTrail, type SidebarEntryLike } from '../sidebar-trail';
+
+// Starlight's skip link and the contents' overview entry point at this id.
+const PAGE_TITLE_ID = '_top';
+
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const trail = sidebarTrail(sidebar as SidebarEntryLike[]);
+---
+
+{
+	/* Ignored by search: the section is already in the "Bahagian" meta */
+}
+{
+	trail.length > 0 && (
+		<p class="breadcrumb" data-pagefind-ignore>
+			{trail.map((label) => (
+				<span>{label}</span>
+			))}
+		</p>
+	)
+}
+<h1 id={PAGE_TITLE_ID}>{entry.data.title}</h1>

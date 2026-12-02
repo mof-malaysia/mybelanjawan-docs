@@ -9,5 +9,16 @@ const { entry, sidebar } = Astro.locals.starlightRoute;
 const trail = sidebarTrail(sidebar as SidebarEntryLike[]);
 ---
 
-{trail.length > 0 && <p class="breadcrumb">{trail.join(' · ')}</p>}
+{
+	/* Ignored by search: the section is already in the "Bahagian" meta */
+}
+{
+	trail.length > 0 && (
+		<p class="breadcrumb" data-pagefind-ignore>
+			{trail.map((label) => (
+				<span>{label}</span>
+			))}
+		</p>
+	)
+}
 <h1 id={PAGE_TITLE_ID}>{entry.data.title}</h1>

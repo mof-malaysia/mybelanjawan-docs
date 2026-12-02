@@ -1,7 +1,7 @@
 // Sätteri hast plugin: markup the procedure pages need but CSS alone can't tell apart.
 //   "Peranan: X"      -> <div class="role-field"> label + value
 //   "Langkah:"        -> <p class="steps-label">Langkah</p>
-//   <strong> in a step -> class="ui-term", unless it opens the list item (Rumusan's bold leads)
+//   <strong> in a step (ol item) -> class="ui-term", unless it opens the list item (Rumusan's bold leads)
 // The markdown itself is unchanged.
 const isWhitespace = (node) => node.type === 'text' && node.value.trim() === '';
 
@@ -53,14 +53,19 @@ export default function procedureFields() {
 					// Walk up to the list item; `opens` stays true while every step is the first content.
 					let current = node;
 					let opens = true;
+					let parent;
 					for (;;) {
-						const parent = ctx.parent(current);
+						parent = ctx.parent(current);
 						if (!parent || parent.type !== 'element') return; // not inside a list item
 						if (ctx.indexOf(current) !== parent.children.findIndex((c) => !isWhitespace(c))) opens = false;
 						if (parent.tagName === 'li') break;
 						current = parent;
 					}
-					if (!opens) ctx.setProperty(node, 'className', ['ui-term']);
+					// Only steps (ordered list items) get chips, not bullets
+					const list = ctx.parent(parent);
+					if (!opens && list?.type === 'element' && list.tagName === 'ol') {
+						ctx.setProperty(node, 'className', ['ui-term']);
+					}
 				},
 			},
 		],

@@ -17,7 +17,13 @@ const walk = (dir, ext) =>
 		return statSync(path).isDirectory() ? walk(path, ext) : path.endsWith(ext) ? [path] : [];
 	});
 const count = (text, re) => (text.match(re) ?? []).length;
-const breadcrumb = (page) => page.match(/<p class="breadcrumb"[^>]*>([^<]*)<\/p>/)?.[1].replace(/&#38;/g, '&').replace(/&amp;/g, '&');
+const breadcrumb = (page) => {
+	const inner = page.match(/<p class="breadcrumb"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+	if (inner === undefined) return undefined;
+	return [...inner.matchAll(/<span>([^<]*)<\/span>/g)]
+		.map((m) => m[1].replace(/&#38;/g, '&').replace(/&amp;/g, '&'))
+		.join(' · ');
+};
 
 test('breadcrumb shows the sidebar section and group before the title', () => {
 	const oe = html('docs/oe/dipohon');
@@ -139,4 +145,33 @@ test('Poppins only in the wordmark', () => {
 	const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) => /Poppins/i.test(body));
 	assert.ok(rules.length > 0, 'wordmark rule not found');
 	for (const [, selector] of rules) assert.match(selector, /name__title/, `Poppins used by: ${selector.trim()}`);
+});
+
+test('breadcrumb is ignored by search', () => {
+	assert.match(html('docs/oe/dipohon'), /<p class="breadcrumb" data-pagefind-ignore>/);
+});
+
+test('step numbers follow <ol start>', () => {
+	// kp/mp-latarbelakang resumes numbering at 5 after a bullet list
+	assert.match(html('docs/kp/mp-latarbelakang'), /<ol start="5">/);
+	// list-item honours `start`; a private counter would restart at 1
+	assert.match(allCss(), /content:counter\(list-item\)/);
+	assert.doesNotMatch(allCss(), /counter-increment:step/);
+});
+
+test('top-level screenshots keep their radius and ring', () => {
+	assert.match(html('docs/panduan-navigasi'), /<p><img /);
+	assert.match(allCss(), /\.sl-markdown-content>p>img/);
+});
+
+test('UI-term chips only in ordered steps, not bullets', () => {
+	let checked = 0;
+	for (const file of walk(join(DIST, 'docs'), '.html')) {
+		const page = readFileSync(file, 'utf8');
+		for (const [, list] of page.matchAll(/<ul>((?:(?!<\/?ul>)[\s\S])*?)<\/ul>/g)) {
+			assert.doesNotMatch(list, /ui-term/, `${file}: chip inside a bullet list`);
+			checked++;
+		}
+	}
+	assert.ok(checked > 0);
 });

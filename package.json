@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "pretest": "astro build",
     "test": "node --test tests/"
   },
   "dependencies": {

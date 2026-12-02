@@ -16,3 +16,15 @@
 		)
 	}
 </div>
+
+<script>
+	// At the top of the page no heading is in Starlight's observer band yet, so the contents
+	// bar would show nothing. Seed it with the first entry (the overview).
+	addEventListener('DOMContentLoaded', () => {
+		requestAnimationFrame(() => {
+			const current = document.querySelector('mobile-starlight-toc .display-current');
+			const first = document.querySelector('mobile-starlight-toc .dropdown a');
+			if (current && first && !current.textContent) current.textContent = first.textContent;
+		});
+	});
+</script>

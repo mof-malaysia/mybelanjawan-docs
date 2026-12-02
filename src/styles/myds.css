@@ -209,6 +209,16 @@ html[data-has-toc] {
 		--sl-mobile-toc-height: 0rem;
 	}
 }
+/* Below 800px the bar sits inside the sheet, which makes room in its top padding */
+@media (max-width: 49.99em) {
+	html[data-has-toc] {
+		--sl-mobile-toc-height: 0rem;
+		scroll-padding-top: calc(var(--sl-nav-height) + 5rem);
+	}
+	html[data-has-toc] .main-pane > main {
+		padding-top: 72px;
+	}
+}
 
 @media (min-width: 50em) {
 	.sidebar-pane {
@@ -448,8 +458,12 @@ site-search button[data-open-modal] kbd kbd {
 
 /* ---------- Sidebar: on the desk, sections with icon tiles ---------- */
 .sidebar-content {
-	padding: 8px 4px 32px 0;
 	gap: 0;
+}
+@media (min-width: 50em) {
+	.sidebar-content {
+		padding: 8px 4px 32px 0;
+	}
 }
 .sidebar-pane {
 	scrollbar-width: thin;
@@ -594,10 +608,15 @@ site-search button[data-open-modal] kbd kbd {
 /* ---------- Sheet header: breadcrumb and title ---------- */
 .breadcrumb {
 	max-width: var(--myb-measure);
-	margin: 0 0 6px;
+	margin: 0 0 20px;
 	color: var(--myb-ink-muted);
 	font-size: 13px;
 	line-height: 20px;
+}
+.breadcrumb span + span::before {
+	content: '·';
+	margin: 0 8px;
+	color: #a1a1aa;
 }
 
 h1#_top {
@@ -680,6 +699,7 @@ h1#_top {
 	flex: none;
 	display: grid;
 	place-items: center;
+	box-sizing: content-box;
 	min-width: 28px;
 	height: 26px;
 	margin-top: 3px;
@@ -764,15 +784,13 @@ h1#_top {
 }
 .sl-markdown-content ol:not(:where(.starlight-aside *)) {
 	list-style: none;
-	counter-reset: step;
 }
 .sl-markdown-content ol:not(:where(.starlight-aside *)) > li {
 	position: relative;
-	counter-increment: step;
 	margin: 0 0 16px;
 }
 .sl-markdown-content ol:not(:where(.starlight-aside *)) > li::before {
-	content: counter(step);
+	content: counter(list-item);
 	position: absolute;
 	inset-inline-start: calc(-1 * var(--myb-step-col));
 	top: 1px;
@@ -812,7 +830,8 @@ h1#_top {
 	border-radius: var(--myb-r-lg);
 	box-shadow: var(--myb-ring), 0 4px 16px rgb(15 23 42 / 0.06);
 }
-.sl-markdown-content > :is(img, p > img) {
+.sl-markdown-content > img,
+.sl-markdown-content > p > img {
 	max-width: 1000px;
 	border-radius: var(--myb-r-lg);
 	box-shadow: var(--myb-ring), 0 4px 16px rgb(15 23 42 / 0.06);
@@ -839,8 +858,9 @@ h1#_top {
 	border-radius: var(--myb-r-lg);
 	background: var(--aside-wash);
 	color: var(--myb-ink-body);
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.6;
+	max-width: var(--myb-measure);
 }
 .starlight-aside--tip {
 	--aside-wash: var(--myb-success-wash);
@@ -886,6 +906,13 @@ h1#_top {
 }
 .starlight-aside.outcome .starlight-aside__title::before {
 	content: none;
+}
+.starlight-aside__content {
+	font-size: 15px;
+}
+/* The body sits in the text column, under the title and beside the icon */
+.starlight-aside:not(.outcome) .starlight-aside__content {
+	padding-inline-start: 30px;
 }
 .starlight-aside__title + .starlight-aside__content {
 	margin-top: 4px;
@@ -986,6 +1013,12 @@ mobile-starlight-toc nav {
 	inset-inline: var(--myb-sheet-left) var(--myb-edge);
 	max-width: 800px;
 	background: transparent;
+}
+@media (max-width: 49.99em) {
+	mobile-starlight-toc nav {
+		top: calc(var(--sl-nav-height) + 12px);
+		inset-inline: calc(var(--myb-edge) + 18px);
+	}
 }
 mobile-starlight-toc details {
 	border-radius: var(--myb-r-lg);
@@ -1161,6 +1194,8 @@ site-search dialog::backdrop {
 }
 @media (min-width: 50rem) {
 	site-search dialog {
+		min-height: 0;
+		height: fit-content;
 		width: min(720px, calc(100% - 32px));
 		max-width: 720px;
 		margin: 10vh auto auto;
@@ -1215,13 +1250,16 @@ site-search button[data-close-modal]:focus-visible {
 	font-size: 16px;
 	font-weight: 400;
 }
+/* 16px stroke magnifier instead of Pagefind's filled one */
 #starlight__search .pagefind-ui__form::before {
 	left: 14px;
-	top: 13px;
-	width: 18px;
-	height: 18px;
+	top: 14px;
+	width: 16px;
+	height: 16px;
 	background-color: var(--myb-ink-muted);
 	opacity: 1;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 #starlight__search .pagefind-ui__search-input:focus {
 	outline: none;
@@ -1303,6 +1341,9 @@ site-search button[data-close-modal]:focus-visible {
 }
 #starlight__search .pagefind-ui__result-nested {
 	padding-inline-start: 28px;
+}
+#starlight__search .pagefind-ui__result-nested .pagefind-ui__result-excerpt {
+	margin: 0;
 }
 #starlight__search .pagefind-ui__result-excerpt {
 	color: var(--myb-ink-body);

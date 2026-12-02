@@ -155,7 +155,7 @@ components:
 
 # Design System: MyBelanjawan Panduan Pengguna
 
-> **Status: approved direction, not built yet.** This file describes the look agreed for the docs ("Borang"). `src/styles/myds.css` and the Starlight overrides in `src/components/` still carry the previous look; whoever builds this updates them from this file. The approved prototype and its screenshots are linked from the pull request that added this file.
+> **Status: built** (docs-look). `src/styles/myds.css` and the Starlight overrides in `src/components/` implement this file; the approved prototype and its screenshots are in `.design/docs-look/`.
 
 ## Overview
 

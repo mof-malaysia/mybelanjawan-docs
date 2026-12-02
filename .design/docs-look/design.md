@@ -2,7 +2,7 @@
 format: 1
 id: docs-look
 title: Borang look for the user guide
-status: approved
+status: built
 covers: [Site shell, Header, Sidebar, "Di halaman ini", Search dialog, 404, /docs/* content styling, /start/* content styling]
 refs: []
 base: 44207fc

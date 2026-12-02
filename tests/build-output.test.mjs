@@ -70,3 +70,73 @@ test('UI-term chips mark the term to act on, not a bold opening phrase', () => {
 	assert.equal(count(rumusan, /ui-term/g), 0);
 	assert.match(rumusan, /<li>\s*(<p>)?\s*<strong>/);
 });
+
+const allCss = () =>
+	walk(join(DIST, '_astro'), '.css')
+		.map((file) => readFileSync(file, 'utf8'))
+		.join('\n');
+
+test('h2 letters are not in the markup', () => {
+	const page = html('docs/oe/dipohon');
+	const headings = [...page.matchAll(/<h2[^>]*>([^<]*)<\/h2>/g)].map((m) => m[1]);
+	assert.ok(headings.length >= 3);
+	for (const text of headings) assert.doesNotMatch(text, /^[A-Z]\s/, `letter in h2: ${text}`);
+	// The contents list and the search index see the same text
+	const toc = [...page.matchAll(/<li><a href="#[^"]+"[^>]*><span>([^<]*)<\/span>/g)].map((m) => m[1]);
+	for (const text of toc) assert.doesNotMatch(text, /^[A-Z]\s/, `letter in contents: ${text}`);
+	// The letter is generated content in CSS
+	assert.match(allCss(), /counter\(section,\s*upper-alpha\)/);
+});
+
+test('Pra-syarat list keeps plain decimals', () => {
+	const page = html('docs/kp/semakan-aktiviti');
+	assert.match(page, /<aside[^>]*starlight-aside--caution[^>]*>[\s\S]*?<ol>[\s\S]*?<\/aside>/);
+	const css = allCss();
+	// Step tiles are drawn only for lists outside callouts
+	assert.match(css, /ol:not\(:where\(\.starlight-aside \*\)\)\s*>\s*li::?before/);
+});
+
+test('sidebar sections', () => {
+	const page = html('docs/oe/dipohon');
+	const titles = [...page.matchAll(/class="myb-section__title">([^<]*)</g)].map((m) => m[1]);
+	assert.deepEqual(titles, [
+		'Panduan Permulaan',
+		'Urusan Admin',
+		'Perancangan Belanjawan',
+		'Penjanaan Dokumen',
+		'Pelaporan dan Pemantauan',
+	]);
+	assert.equal(count(page, /class="myb-section__icon"[^>]*><svg/g), 5);
+	// Sections are plain blocks, never <details>
+	assert.doesNotMatch(page, /<details[^>]*>\s*<summary>\s*<span>(Panduan Permulaan|Urusan Admin)/);
+	assert.match(page, /aria-current="page"/);
+});
+
+test('/start uses the shell', () => {
+	const page = html('start/penetapan-2fa');
+	const titles = [...page.matchAll(/class="myb-section__title">([^<]*)</g)].map((m) => m[1]);
+	assert.deepEqual(titles, ['Panduan Permulaan']);
+	assert.equal(breadcrumb(page), 'Panduan Permulaan');
+	assert.match(page, /class="steps-label"/);
+	// Same markup plugin as /docs: a /start page that has a Peranan line gets the field
+	const withRole = ['logmasuk-emel', 'logmasuk-mygovuc', 'logmasuk-kalipertama', 'permohonan-tetapan-semula-2fa'].filter(
+		(slug) => /^Peranan:/m.test(readFileSync(join(DOCS, 'permulaan', `${slug}.mdx`), 'utf8')),
+	);
+	for (const slug of withRole) assert.match(html(`start/${slug}`), /class="role-field"/, slug);
+});
+
+test('404 has the sidebar', () => {
+	const page = readFileSync(join(DIST, '404.html'), 'utf8');
+	assert.match(page, /id="starlight__sidebar"/);
+	assert.match(page, /<h1 id="_top">404<\/h1>/);
+	assert.match(page, /Halaman tidak dijumpai\. Semak URL atau cuba gunakan bar carian\./);
+	assert.doesNotMatch(page, /starlight__on-this-page/);
+	assert.doesNotMatch(page, /class="breadcrumb"/);
+});
+
+test('Poppins only in the wordmark', () => {
+	const css = allCss().replace(/@font-face\s*\{[^}]*\}/g, '');
+	const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) => /Poppins/i.test(body));
+	assert.ok(rules.length > 0, 'wordmark rule not found');
+	for (const [, selector] of rules) assert.match(selector, /name__title/, `Poppins used by: ${selector.trim()}`);
+});

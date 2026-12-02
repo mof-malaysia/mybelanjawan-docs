@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permohonan Peruntukan OE | MyBelanjawan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens: MYDS + budgetmaster, Borang direction ===== */
+:root {
+	--desk: #f1f5f9;          /* slate-100: the ground everything sits on */
+	--sheet: #ffffff;         /* the page */
+	--field: #f8fafc;         /* slate-50: tinted fields instead of rules */
+	--field-hover: #eef2f6;
+	--ink: #18181b;           /* gray-900 */
+	--ink-2: #3f3f46;         /* gray-700: body text */
+	--ink-3: #52525b;         /* gray-600: secondary text (AA on desk and field) */
+	--ring-soft: rgb(15 23 42 / 0.07);
+	--blue: #2563eb;          /* primary-600: actions + you-are-here only */
+	--blue-700: #1d4ed8;
+	--blue-50: #eff6ff;
+	--blue-100: #dbeafe;
+	--focus: 0 0 0 3px rgb(150 183 255 / 0.6);
+	--ok-bg: #f0fdf4; --ok-line: #bbf7d0; --ok-txt: #15803d;
+	--warn-bg: #fefce8; --warn-line: #fde68a; --warn-txt: #a16207;
+	--info-bg: #eff6ff; --info-line: #c2d5ff; --info-txt: #1d4ed8;
+	--danger-bg: #fef2f2; --danger-line: #fecaca; --danger-txt: #b91c1c;
+
+	--r-sm: 6px; --r: 10px; --r-lg: 12px; --r-xl: 16px;
+	--shadow-sheet: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 32px rgb(15 23 42 / 0.05);
+	--shadow-raised: 0 1px 3px rgb(15 23 42 / 0.08);
+	--shadow-float: 0 6px 24px rgb(0 0 0 / 0.1);
+
+	--font: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-wordmark: 'Poppins', ui-sans-serif, system-ui, sans-serif; /* site title only */
+
+	--side: 256px; --toc: 208px; --sheet-max: 800px; --gap: 24px; --top: 64px;
+	--measure: 72ch;          /* text measure; screenshots take the full sheet */
+	--step-col: 40px;         /* the step-number margin column */
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--top) + 24px); -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0; background: var(--desk); color: var(--ink-2);
+	font: 400 16px/1.65 var(--font); font-feature-settings: 'cv11';
+	-webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--blue-100); color: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--blue); color: #fff; padding: 8px 14px; border-radius: var(--r); text-decoration: none; font-weight: 500; }
+.skip:focus { top: 12px; }
+
+/* ===== Header: on the desk, no border ===== */
+.top {
+	position: sticky; top: 0; z-index: 30; height: var(--top);
+	display: grid; grid-template-columns: var(--side) minmax(0, var(--sheet-max)) var(--toc); justify-content: center; gap: var(--gap);
+	align-items: center; padding: 0 var(--gap); background: var(--desk);
+	transition: box-shadow 200ms;
+}
+.top.scrolled { box-shadow: 0 1px 0 rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04); }
+.lockup { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: var(--ink); }
+.lockup img { height: 36px; width: auto; flex: none; }
+.lockup .name { display: flex; flex-direction: column; min-width: 0; padding-left: 10px; box-shadow: inset 1px 0 0 #cbd5e1; white-space: nowrap; }
+.lockup b { font: 600 18px/22px var(--font-wordmark); letter-spacing: -0.01em; }
+.lockup small { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-3); }
+.lockup:hover small { color: var(--blue-700); }
+
+.searchbox {
+	justify-self: start; width: min(100%, 440px); height: 40px; display: flex; align-items: center; gap: 10px;
+	padding: 0 8px 0 12px; border: 0; border-radius: var(--r-lg); background: var(--sheet);
+	box-shadow: 0 0 0 1px var(--ring-soft), 0 1px 2px rgb(15 23 42 / 0.04);
+	color: var(--ink-3); font-size: 14px; cursor: pointer; text-align: left;
+}
+.searchbox:hover { box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12), 0 1px 2px rgb(15 23 42 / 0.06); }
+.searchbox span { flex: 1; }
+kbd { font: 500 12px/1 var(--font); color: var(--ink-3); background: var(--desk); border-radius: var(--r-sm); padding: 4px 6px; }
+
+.app-link {
+	display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+	border-radius: var(--r); background: var(--blue); color: #fff; text-decoration: none;
+	font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / 0.07);
+	transition: background-color 150ms;
+}
+.app-link:hover { background: var(--blue-700); }
+.icon-btn { display: none; width: 40px; height: 40px; border: 0; border-radius: var(--r-lg); background: var(--sheet); box-shadow: 0 0 0 1px var(--ring-soft); place-items: center; cursor: pointer; color: var(--ink); }
+.top .tools { justify-self: end; display: flex; align-items: center; gap: 8px; }
+
+/* ===== Layout ===== */
+.layout {
+	display: grid; grid-template-columns: var(--side) minmax(0, var(--sheet-max)) var(--toc); justify-content: center; gap: var(--gap);
+	padding: 0 var(--gap) var(--gap); align-items: start;
+}
+
+/* ===== Sidebar: on the desk, active page is a raised white field with a mark ===== */
+.side { position: sticky; top: var(--top); max-height: calc(100vh - var(--top)); overflow-y: auto; padding: 8px 4px 32px 0; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.side h2 { font: 600 12px/16px var(--font); color: var(--ink); margin: 20px 12px 6px; letter-spacing: 0; }
+.side h2:first-child { margin-top: 8px; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side a, .side summary {
+	position: relative; display: block; padding: 6px 12px; border-radius: var(--r);
+	font-size: 14px; line-height: 20px; color: var(--ink-2); text-decoration: none; cursor: pointer;
+}
+.side a:hover, .side summary:hover { background: rgb(255 255 255 / 0.6); color: var(--ink); }
+.side a[aria-current='page'] { background: var(--sheet); color: var(--blue-700); font-weight: 600; box-shadow: var(--shadow-raised); }
+.side a[aria-current='page']::before { content: ''; position: absolute; left: -2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--blue); }
+.side details > ul { margin: 2px 0 4px 12px; }
+.side summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 500; }
+.side summary::-webkit-details-marker { display: none; }
+.side summary svg { flex: none; color: var(--ink-3); transition: transform 150ms; }
+.side details[open] > summary svg { transform: rotate(90deg); }
+.side .menu-foot { display: none; }
+
+/* ===== The sheet ===== */
+.sheet {
+	min-width: 0; background: var(--sheet); border-radius: var(--r-xl); box-shadow: var(--shadow-sheet);
+	padding: clamp(28px, 3vw, 44px) clamp(20px, 3.5vw, 56px) clamp(32px, 4vw, 56px);
+	min-height: calc(100vh - var(--top) - var(--gap));
+}
+.content { container-type: inline-size; }
+.crumb { margin: 0 0 6px; font-size: 13px; line-height: 20px; color: var(--ink-3); max-width: var(--measure); }
+.crumb span + span::before { content: '·'; margin: 0 8px; color: #a1a1aa; }
+h1.title { margin: 0 0 28px; font: 700 clamp(1.875rem, 1.4rem + 1.2vw, 2.25rem)/1.2 var(--font-display); color: var(--ink); letter-spacing: -0.022em; max-width: var(--measure); text-wrap: balance; overflow-wrap: break-word; }
+
+.content > * { max-width: var(--measure); }
+.content p { margin: 0 0 20px; }
+.content li > p { margin-bottom: 0; }
+.content strong { color: var(--ink); font-weight: 600; }
+.content a { color: var(--blue-700); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Section headings: form sections, lettered A, B, C */
+.content { counter-reset: sec; }
+.content h2 {
+	counter-increment: sec; display: flex; align-items: flex-start; gap: 12px;
+	margin: 56px 0 16px; font: 650 1.5rem/1.3 var(--font-display); color: var(--ink); letter-spacing: -0.017em;
+	text-wrap: balance; overflow-wrap: break-word;
+}
+.content > h2:first-child, .content > .crumb + h1 + h2 { margin-top: 0; }
+.content h2::before {
+	content: counter(sec, upper-alpha); flex: none; margin-top: 3px;
+	min-width: 28px; height: 26px; padding: 0 8px; border-radius: 8px; display: grid; place-items: center;
+	background: var(--blue-50); color: var(--blue-700); font: 600 13px/1 var(--font);
+}
+.content h3 { margin: 32px 0 10px; font: 600 1.125rem/1.4 var(--font); color: var(--ink); }
+.content hr { border: 0; height: 0; margin: 0; }
+
+/* Peranan as a filled-in field; Langkah as a field label */
+.field { display: inline-flex; flex-direction: column; gap: 2px; margin: 0 0 24px; padding: 8px 14px 9px; min-width: 240px; border-radius: var(--r); background: var(--field); }
+.field small { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-3); }
+.field span { color: var(--ink); font-weight: 500; line-height: 22px; }
+.label { margin: 0 0 12px !important; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink-3); }
+
+/* Steps: numbers in a strict margin column */
+.content ol, .content ul { margin: 0 0 24px; padding-left: var(--step-col); }
+.content ol { list-style: none; counter-reset: step; }
+.content ol > li { position: relative; counter-increment: step; margin-bottom: 16px; }
+.content ol > li::before {
+	content: counter(step); position: absolute; left: calc(-1 * var(--step-col)); top: 1px;
+	width: 26px; height: 24px; border-radius: 8px; background: var(--desk); color: var(--ink);
+	font: 600 13px/24px var(--font); text-align: center; font-variant-numeric: tabular-nums;
+}
+.content ul > li { margin-bottom: 10px; }
+.content ul > li::marker { color: #94a3b8; }
+/* the UI term to act on: a filled value */
+.ui { background: var(--desk); color: var(--ink); font-weight: 600; border-radius: var(--r-sm); padding: 1px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Screenshots take the sheet's width, not the text measure */
+.content li > img, .content > img, .content p > img {
+	display: block; width: min(100cqw - var(--step-col), 1000px); max-width: none; height: auto;
+	margin: 16px 0 28px; border-radius: var(--r-lg);
+	box-shadow: 0 0 0 1px var(--ring-soft), 0 4px 16px rgb(15 23 42 / 0.06);
+}
+.content > img, .content p > img { width: min(100cqw, 1000px); }
+
+/* Callouts: tinted, full border, icon + title */
+.callout { display: grid; grid-template-columns: 20px 1fr; gap: 4px 10px; margin: 0 0 24px; padding: 14px 16px; border-radius: var(--r-lg); border: 1px solid; font-size: 15px; line-height: 1.6; }
+.callout svg { margin-top: 2px; }
+.callout .c-title { margin: 0; font-weight: 600; }
+.callout .c-body { grid-column: 2; color: var(--ink-2); }
+.callout .c-body > :last-child { margin-bottom: 0; }
+.callout .c-body ol { padding-left: 24px; list-style: decimal; }
+.callout .c-body ol > li::before { content: none; }
+.callout .c-body ol > li { margin-bottom: 6px; }
+.callout .c-body ol { margin-bottom: 0; }
+.callout.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-txt); }
+.callout.caution { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-txt); }
+.callout.note { background: var(--info-bg); border-color: var(--info-line); color: var(--info-txt); }
+.callout.ok .c-body { grid-column: 2; color: var(--ink); }
+.callout.ok { grid-template-columns: 20px auto 1fr; align-items: start; }
+.callout.ok .c-body { grid-column: auto; }
+.content ol + .callout.ok { margin-left: var(--step-col); }
+
+/* Prev / next */
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 12px; margin-top: 64px; max-width: none !important; }
+.pager a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-lg); background: var(--field); text-decoration: none; transition: background-color 150ms, box-shadow 150ms; }
+.pager a:hover { background: var(--blue-50); }
+.pager a.next { justify-content: flex-end; text-align: right; }
+.pager small { display: block; font-size: 12px; line-height: 18px; color: var(--ink-3); }
+.pager b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 22px; }
+.pager a:hover b, .pager a:hover svg { color: var(--blue-700); }
+.pager svg { flex: none; color: var(--ink-3); }
+
+/* ===== Di halaman ini: on the desk, mark for the current section ===== */
+.toc { position: sticky; top: var(--top); padding: 24px 0 24px; font-size: 13px; line-height: 18px; }
+.toc h2 { margin: 0 0 10px; font: 600 12px/16px var(--font); color: var(--ink); }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc a { display: grid; grid-template-columns: 14px 1fr; align-items: baseline; padding: 5px 0; color: var(--ink-3); text-decoration: none; }
+.toc a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: transparent; transform: translateY(-1px); }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current='true'] { color: var(--blue-700); font-weight: 600; }
+.toc a[aria-current='true']::before { background: var(--blue); }
+
+/* Phone / tablet contents bar */
+.tocbar { display: none; position: sticky; top: var(--top); z-index: 20; margin: 0 0 12px; }
+.tocbar details { background: var(--sheet); border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--ring-soft), var(--shadow-raised); }
+.tocbar summary { list-style: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; cursor: pointer; font-size: 14px; }
+.tocbar summary::-webkit-details-marker { display: none; }
+.tocbar summary b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tocbar summary span { flex: 1; min-width: 0; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tocbar summary svg { flex: none; color: var(--ink-3); transition: transform 150ms; }
+.tocbar details[open] summary svg { transform: rotate(180deg); }
+.tocbar ul { list-style: none; margin: 0; padding: 0 14px 10px; font-size: 14px; }
+.tocbar a { display: grid; grid-template-columns: 14px 1fr; align-items: baseline; padding: 8px 0; color: var(--ink-2); text-decoration: none; }
+.tocbar a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; transform: translateY(-1px); }
+.tocbar a[aria-current='true'] { color: var(--blue-700); font-weight: 600; }
+.tocbar a[aria-current='true']::before { background: var(--blue); }
+
+/* ===== Search dialog ===== */
+.search-backdrop { position: fixed; inset: 0; z-index: 60; background: rgb(15 23 42 / 0.32); display: none; align-items: flex-start; justify-content: center; padding: 10vh 16px 16px; }
+.search-backdrop.open { display: flex; }
+.search-dialog { width: min(720px, 100%); max-height: 80vh; display: flex; flex-direction: column; background: var(--sheet); border-radius: var(--r-xl); box-shadow: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 50px rgb(0 0 0 / 0.12); overflow: hidden; }
+.s-head { display: flex; gap: 8px; padding: 16px; }
+.s-input { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: var(--r-lg); background: var(--field); box-shadow: inset 0 0 0 1px var(--ring-soft); }
+.s-input:focus-within { box-shadow: inset 0 0 0 1px #96b7ff, var(--focus); }
+.s-input input:focus-visible { box-shadow: none; }
+.s-input input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.s-input input { flex: 1; min-width: 0; border: 0; background: none; font: 400 16px var(--font); color: var(--ink); outline: none; }
+.s-input svg { color: var(--ink-3); flex: none; }
+.s-clear { border: 0; background: none; color: var(--ink-3); font-size: 14px; font-weight: 500; cursor: pointer; padding: 4px 6px; border-radius: var(--r-sm); }
+.s-cancel { flex: none; border: 0; background: none; color: var(--blue-700); font-size: 14px; font-weight: 500; cursor: pointer; padding: 0 8px; border-radius: var(--r-sm); }
+.s-body { overflow-y: auto; padding: 0 16px 16px; }
+.s-msg { margin: 4px 4px 12px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.s-result { border-radius: var(--r-lg); background: var(--field); margin-bottom: 8px; overflow: hidden; }
+.s-result a { display: block; padding: 10px 14px; text-decoration: none; color: var(--ink); }
+.s-result a:hover, .s-result a:focus-visible { background: var(--blue-50); box-shadow: none; border-radius: 0; }
+.s-result a:focus-visible { box-shadow: inset 0 0 0 2px #96b7ff; }
+.s-title { font-weight: 600; font-size: 15px; line-height: 22px; }
+.s-tag { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 18px; }
+.s-sub { padding-left: 28px !important; position: relative; }
+.s-sub::before { content: ''; position: absolute; left: 14px; top: 16px; width: 6px; height: 6px; border-radius: 2px; background: #cbd5e1; }
+.s-sub .s-h { font-size: 14px; font-weight: 600; line-height: 20px; }
+.s-ex { display: block; font-size: 14px; line-height: 22px; color: var(--ink-2); font-weight: 400; }
+mark { background: var(--blue-100); color: var(--ink); font-weight: 600; border-radius: 3px; padding: 0 2px; }
+.s-more { display: block; width: 100%; height: 40px; margin-top: 4px; border: 0; border-radius: var(--r); background: var(--field); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer; }
+.s-more:hover { background: var(--field-hover); }
+
+/* ===== 404 ===== */
+.nf { text-align: left; }
+.nf .code { display: inline-block; margin-bottom: 12px; padding: 2px 10px; border-radius: 8px; background: var(--desk); font-weight: 600; font-size: 13px; color: var(--ink); }
+
+/* ===== Prototype state switcher (not part of the design) ===== */
+.proto { position: fixed; right: 12px; bottom: 12px; z-index: 90; font: 500 12px/1.3 var(--font); color: #e4e4e7; }
+.proto > button { border: 0; border-radius: 999px; background: #18181b; color: #fff; padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow-float); font-size: 12px; }
+.proto .panel { display: none; position: absolute; right: 0; bottom: 44px; width: 260px; padding: 12px; border-radius: 12px; background: #18181b; box-shadow: var(--shadow-float); }
+.proto.open .panel { display: grid; gap: 8px; }
+.proto label { display: grid; gap: 4px; }
+.proto select { font: 500 13px var(--font); padding: 6px 8px; border-radius: 8px; border: 0; background: #27272a; color: #fff; }
+.proto p { margin: 0; color: #a1a1aa; font-weight: 400; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1151px) {
+	.layout { grid-template-columns: var(--side) minmax(0, var(--sheet-max)); }
+	.toc { display: none; }
+	.tocbar { display: block; }
+	.top { grid-template-columns: var(--side) minmax(0, var(--sheet-max)) auto; }
+}
+@media (max-width: 799px) {
+	:root { --top: 60px; --gap: 12px; --step-col: 36px; }
+	body { font-size: 16px; }
+	.top { grid-template-columns: minmax(0, 1fr) auto; padding: 0 12px; }
+	.top .searchbox, .top .app-link { display: none; }
+	.icon-btn { display: grid; }
+	.lockup img { height: 32px; }
+	.lockup b { font-size: 17px; }
+	.layout { grid-template-columns: minmax(0, 1fr); padding: 0 12px 12px; }
+	.side { display: none; }
+	.sheet { padding: 24px 18px 32px; border-radius: 14px; }
+	.content h2 { font-size: 1.25rem; margin-top: 44px; gap: 10px; }
+	.content h2::before { margin-top: 1px; }
+	.field { display: flex; min-width: 0; }
+	.callout.ok { grid-template-columns: 20px 1fr; }
+	.callout.ok .c-body { grid-column: 2; }
+	.content ol + .callout.ok { margin-left: 0; }
+	body.menu-open { overflow: hidden; }
+	body.menu-open .side {
+		display: block; position: fixed; inset: var(--top) 0 0 0; z-index: 25; max-height: none;
+		background: var(--desk); padding: 4px 12px 0;
+	}
+	body.menu-open .side .menu-foot { display: block; position: sticky; bottom: 0; padding: 12px 0 16px; background: linear-gradient(transparent, var(--desk) 12px); }
+	body.menu-open .side .menu-foot .app-link { display: flex; justify-content: center; height: 44px; }
+	.search-backdrop { padding: 0; }
+	.search-dialog { width: 100%; max-height: none; height: 100%; border-radius: 0; }
+}
+@media (max-width: 360px) {
+	.lockup b { font-size: 16px; }
+	.lockup img { height: 28px; }
+}
+
+/* ===== Sidebar variants (round 3): body.nav-a | nav-b | nav-c ===== */
+.sec-ic { display: none; }
+
+/* A: Tree with a guide line */
+.nav-a .side h2 { font: 650 13px/18px var(--font); color: var(--ink); margin: 28px 12px 6px; letter-spacing: -0.005em; }
+.nav-a .side h2:first-child { margin-top: 8px; }
+.nav-a .side > ul > li > a { color: var(--ink-2); font-weight: 400; }
+.nav-a .side > ul > li > details > summary { color: var(--ink-2); font-weight: 500; }
+.nav-a .side > ul > li > details[open] > summary { color: var(--ink); }
+.nav-a .side details > ul { position: relative; margin: 2px 0 6px 20px; }
+.nav-a .side details > ul::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #cbd5e1; }
+.nav-a .side details > ul a { margin-left: 8px; padding-left: 12px; color: var(--ink-3); font-weight: 400; }
+.nav-a .side details > ul a:hover { color: var(--ink); }
+.nav-a .side details > ul a[aria-current='page'] { color: var(--blue-700); font-weight: 600; }
+.nav-a .side details > ul a[aria-current='page']::before { left: -11px; width: 7px; height: 7px; margin-top: -3.5px; }
+.nav-a .side > ul > li > a[aria-current='page']::before { left: -2px; }
+
+/* B: The open group becomes a white field */
+.nav-b .side h2 { font: 600 12px/16px var(--font); color: var(--ink-3); margin: 24px 12px 6px; }
+.nav-b .side h2:first-child { margin-top: 8px; }
+.nav-b .side > ul > li > a, .nav-b .side > ul > li > details > summary { color: var(--ink); font-weight: 500; }
+.nav-b .side details[open] { margin: 4px 0 8px; padding: 4px; border-radius: var(--r-lg); background: var(--sheet); box-shadow: var(--shadow-raised); }
+.nav-b .side details[open] > summary { font-weight: 600; }
+.nav-b .side details[open] > summary:hover { background: var(--field); }
+.nav-b .side details > ul { margin: 0 0 2px; }
+.nav-b .side details > ul a { padding-left: 26px; color: var(--ink-3); font-weight: 400; }
+.nav-b .side details > ul a:hover { background: var(--field); color: var(--ink); }
+.nav-b .side details > ul a[aria-current='page'] { background: var(--blue-50); box-shadow: none; color: var(--blue-700); font-weight: 600; }
+.nav-b .side details > ul a[aria-current='page']::before { left: 12px; }
+.nav-b .side > ul > li > a[aria-current='page']::before { left: -2px; }
+
+/* C: Section icons, items hang under the section; pages carry a bullet that becomes the mark */
+.nav-c .sec-ic { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--sheet); color: var(--ink-2); box-shadow: 0 0 0 1px var(--ring-soft); }
+.nav-c .side h2 { display: flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font); color: var(--ink); margin: 24px 8px 4px; }
+.nav-c .side h2:first-child { margin-top: 8px; }
+.nav-c .side > ul { margin-left: 28px; }
+.nav-c .side > ul > li > a, .nav-c .side > ul > li > details > summary { color: var(--ink-2); font-weight: 500; }
+.nav-c .side details > ul { margin: 0 0 4px; }
+.nav-c .side details > ul a { padding-left: 24px; color: var(--ink-3); font-weight: 400; }
+.nav-c .side details > ul a::before { content: ''; position: absolute; left: 12px; top: 16px; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #94a3b8; }
+.nav-c .side details > ul a:hover { color: var(--ink); }
+body.nav-c { --side: 288px; }
+.nav-c .side details > ul a[aria-current='page'] { color: var(--blue-700); font-weight: 600; }
+.nav-c .side details > ul a[aria-current='page']::before { left: 11px; width: 6px; height: 6px; margin-top: -3px; background: var(--blue); }
+.nav-c .side > ul > li > a[aria-current='page']::before { left: -2px; }
+
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langkau ke kandungan</a>
+
+<header class="top" id="top">
+	<a class="lockup" href="?screen=rumusan">
+		<img src="img/jata-logo.png" alt="Jata Negara">
+		<span class="name" translate="no"><b>MyBelanjawan</b><small>Panduan Pengguna</small></span>
+	</a>
+	<button class="searchbox" type="button" data-open-search aria-label="Cari">
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+		<span>Cari</span><kbd>Ctrl</kbd><kbd>K</kbd>
+	</button>
+	<div class="tools">
+		<a class="app-link" href="https://app.mybelanjawan.gov.my">Buka MyBelanjawan
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+		<button class="icon-btn" type="button" data-open-search aria-label="Cari">
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+		<button class="icon-btn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="side"></button>
+	</div>
+</header>
+
+<div class="layout">
+	<nav class="side" id="side" aria-label="Utama"></nav>
+	<main class="sheet" id="main" tabindex="-1">
+		<div class="tocbar" id="tocbar"></div>
+		<div class="content" id="content"></div>
+	</main>
+	<aside class="toc" id="toc" aria-labelledby="toc-h"></aside>
+</div>
+
+<div class="search-backdrop" id="search" role="dialog" aria-modal="true" aria-label="Cari">
+	<div class="search-dialog">
+		<div class="s-head">
+			<label class="s-input">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+				<input id="q" type="search" placeholder="Cari dalam panduan" aria-label="Cari dalam panduan" autocomplete="off">
+				<button class="s-clear" type="button" id="qClear" hidden>Kosongkan</button>
+			</label>
+			<button class="s-cancel" type="button" id="sCancel">Batal</button>
+		</div>
+		<div class="s-body" id="sBody"></div>
+	</div>
+</div>
+
+<div class="proto" id="proto">
+	<div class="panel">
+		<label>Screen <select id="pScreen"></select></label>
+		<label>State <select id="pState"></select></label>
+		<label>Sidebar <select id="pNav"><option value="now">Round 2 (old)</option><option value="a">A: Tree with guide line</option><option value="b">B: Open group as a field</option><option value="c">C: Section icons + bullets (chosen)</option></select></label>
+		<p id="pNote"></p>
+	</div>
+	<button type="button" id="pToggle">Prototype states</button>
+</div>
+
+<script>
+/* ---------- Icons ---------- */
+const I = {
+	chevR: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+	chevD: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+	left: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+	right: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+	ok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+	warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4m0 3v.01"/></svg>',
+	info: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.01"/></svg>',
+	menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+	close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+	ext: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+};
+
+/* ---------- Sidebar (astro.config.mjs on v2) ---------- */
+const L = (t, id) => ({ t, id });
+const G = (t, items, open) => ({ t, items, open });
+const SEC_IC = {
+	'Panduan Permulaan': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg>',
+	'Urusan Admin': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 11l1.5 1.5L21.5 9"/></svg>',
+	'Perancangan Belanjawan': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>',
+	'Penjanaan Dokumen': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+	'Pelaporan dan Pemantauan': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+};
+const NAV = [
+	['Panduan Permulaan', [L('Rumusan', 'rumusan'), L('Log Masuk & Keselamatan Akaun'),
+		G('Log Masuk & 2FA', [L('Log Masuk - Kaedah Emel'), L('Log Masuk - Kaedah MyGovUC'), L('Log Masuk Kali Pertama'), L('Penetapan 2FA'), L('Permohonan Tetapan Semula 2FA')]),
+		L('Panduan Navigasi Asas'), L('Video Panduan Pengguna')]],
+	['Urusan Admin', [
+		G('Tetapan Pengguna', [L('Jemputan Pengguna'), L('Peranan Sistem, Pegawai Atasan MP dan Nasional'), L('Peranan Kementerian'), L('Tetapan Semula 2FA'), L('Organisasi'), L('Senarai Pengguna')]),
+		G('Tetapan Struktur Belanjawan', [L('Belanjawan'), L('Data Belanjawan'), L('Kerangka Prestasi')]),
+		G('Tetapan Struktur Program dan Aktiviti', [L('Program dan Aktiviti Baharu'), L('Program Sedia Ada'), L('Aktiviti Sedia Ada'), L('Tajuk PK/DB/OO/KK')])]],
+	['Perancangan Belanjawan', [
+		G('Kerangka Prestasi', 'Tetapan Maklumat RMK|Penetapan Outcome Nasional|Penetapan KPI Outcome Nasional|Penyediaan Maklumat Latar Belakang MP|Penetapan Outcome MP|Penetapan KPI Outcome MP|Penyediaan Maklumat Latar Belakang Program|Penetapan Outcome Program|Penetapan KPI Outcome Program|Penyediaan Maklumat Latar Belakang Aktiviti|Penetapan Outcome Aktiviti|Penetapan KPI Outcome Aktiviti|Penetapan Output Aktiviti|Penetapan PI Output Aktiviti|Semakan Peringkat Aktiviti|Semakan Peringkat Program|Semakan Peringkat MP|Semakan Peringkat Nasional'.split('|').map(t => L(t))),
+		G('Perbelanjaan Mengurus (OE)', [L('Agihan Siling Indikatif'), L('Permohonan Peruntukan OE', 'guide'), L('Semakan Ketua Aktiviti', 'semakan'), L('Semakan Pengurus Program'), L('Semakan Pegawai Pengawal'), L('Pengesyoran Peruntukan OE'), L('Semakan BRO'), L('Semakan TPBN Sektor'), L('Perakuan Peruntukan OE'), L('Semakan Penyedia Syor Dasar'), L('Semakan TPBN Dasar D'), L('Semakan Pengarah Belanjawan Negara')]),
+		G('Perbelanjaan Pembangunan (DE)', [L('Muat Naik Excel - Kementerian Ekonomi'), L('Kemaskini Senarai Projek'), L('Permohonan Peruntukan DE'), L('Semakan BRO'), L('Semakan TPBN Sektor'), L('Semakan Penyedia Syor Dasar'), L('Semakan TPBN Dasar D'), L('Semakan Pengarah Belanjawan Negara')])]],
+	['Penjanaan Dokumen', [L('Laporan'), L('Buku Belanjawan')]],
+	['Pelaporan dan Pemantauan', [L('Nasional'), L('Kementerian'), L('Program'), L('Aktiviti')]],
+];
+
+function renderSide(current, expandAll) {
+	const link = l => `<li><a href="${l.id ? '?screen=' + l.id + (nav !== 'c' ? '&nav=' + nav : '') : '#'}"${l.id === current ? ' aria-current="page"' : ''}>${l.t}</a></li>`;
+	const has = g => g.items.some(i => i.id === current);
+	const node = n => n.items
+		? `<li><details${(has(n) || expandAll) ? ' open' : ''}><summary>${n.t}${I.chevR}</summary><ul>${n.items.map(link).join('')}</ul></details></li>`
+		: link(n);
+	document.getElementById('side').innerHTML =
+		NAV.map(([h, items]) => `<h2><span class="sec-ic">${SEC_IC[h]}</span>${h}</h2><ul>${items.map(node).join('')}</ul>`).join('') +
+		`<div class="menu-foot"><a class="app-link" href="https://app.mybelanjawan.gov.my">Buka MyBelanjawan ${I.ext}</a></div>`;
+}
+
+/* ---------- Content (real MDX, rendered as Starlight would, plus the Borang treatments) ---------- */
+const field = v => `<div class="field"><small>Peranan</small><span>${v}</span></div>`;
+const langkah = '<p class="label">Langkah</p>';
+const ui = t => `<strong class="ui">${t}</strong>`;
+const img = (f, alt = '') => `<img src="img/${f}" alt="${alt}" loading="lazy">`;
+const outcome = t => `<aside class="callout ok" aria-label="Outcome">${I.ok}<p class="c-title">Outcome</p><div class="c-body">${t}</div></aside>`;
+const caution = (title, body) => `<aside class="callout caution" aria-label="${title}">${I.warn}<p class="c-title">${title}</p><div class="c-body">${body}</div></aside>`;
+
+const PAGES = {
+	guide: {
+		title: 'Permohonan Peruntukan OE', crumb: ['Perancangan Belanjawan', 'Perbelanjaan Mengurus (OE)'],
+		prev: 'Agihan Siling Indikatif', next: ['Semakan Ketua Aktiviti', 'semakan'],
+		toc: [['tajuk', 'Penyediaan Jumlah Dipohon Tajuk (PK/DB/OO/KK)'], ['aktiviti', 'Penyediaan Jumlah Dipohon Aktiviti'], ['perjawatan', 'Permohonan Bilangan Perjawatan Aktiviti']],
+		body: `
+<h2 id="tajuk">Penyediaan Jumlah Dipohon Tajuk (PK/DB/OO/KK)</h2>
+${field('Penyedia/Ketua Aktiviti')}
+${langkah}
+<ol>
+<li>Klik ${ui('Aktiviti')} pada <em>Sidebar</em></li>
+<li>Klik pada tajuk yang berkaitan
+${img('tajuk-latarbelakang.png', 'Halaman tajuk aktiviti')}</li>
+<li>Pastikan sekurang-kurangnya satu SDG telah dimasukkan untuk butiran tajuk. Kemaskini sekiranya perlu</li>
+<li>Klik pada tab ${ui('Perbelanjaan Mengurus (OE)')}
+${img('tajuk-dipohon.png', 'Tab Perbelanjaan Mengurus (OE) pada tajuk')}</li>
+<li>Klik butang ${ui('Kemaskini')} dan kunci masuk <strong>Jumlah Dipohon</strong> pada Objek Sebagai yang berkaitan</li>
+<li>Pastikan <strong>Jumlah Dipohon</strong> pada rumusan tidak melebihi <strong>Siling Indikatif</strong> yang diagihkan, sekiranya ada</li>
+</ol>
+${outcome('Jumlah dipohon pada tajuk aktiviti berjaya dimasukkan')}
+<hr>
+<h2 id="aktiviti">Penyediaan Jumlah Dipohon Aktiviti</h2>
+${field('Penyedia/Ketua Aktiviti')}
+${langkah}
+<ol>
+<li>Klik ${ui('Aktiviti')} pada <em>Sidebar</em></li>
+<li>Klik pada aktiviti yang berkaitan</li>
+<li>Klik ${ui('Belanjawan')} pada sudut kanan atas halaman aktiviti
+${img('aktiviti-halaman.png', 'Halaman aktiviti dengan butang Belanjawan')}</li>
+<li>Klik butang ${ui('Kemaskini')} dan kunci masuk <strong>Jumlah Dipohon</strong> pada Objek Sebagai yang berkaitan
+${img('aktiviti-dipohon.png', 'Jumlah Dipohon aktiviti')}</li>
+<li>Pastikan <strong>Jumlah Dipohon</strong> pada rumusan tidak melebihi <strong>Siling Indikatif</strong> yang diagihkan, sekiranya ada</li>
+</ol>
+${outcome('Jumlah dipohon pada aktiviti berjaya dimasukkan')}
+<hr>
+<h2 id="perjawatan">Permohonan Bilangan Perjawatan Aktiviti</h2>
+${field('Penyedia/Ketua Aktiviti')}
+${langkah}
+<ol>
+<li>Klik ${ui('Aktiviti')} pada <em>Sidebar</em></li>
+<li>Klik pada aktiviti yang berkaitan</li>
+<li>Klik ${ui('Belanjawan')} pada sudut kanan atas halaman aktiviti</li>
+<li>Klik pada tab ${ui('Perjawatan')}
+${img('aktiviti-perjawatan.png', 'Tab Perjawatan aktiviti')}</li>
+<li>Klik butang ${ui('Kemaskini')} dan kunci masuk <strong>Bilangan Perjawatan</strong> pada Kumpulan Perkhidmatan yang berkaitan</li>
+</ol>
+${outcome('Bilangan perjawatan aktiviti berjaya dimasukkan')}`,
+	},
+	semakan: {
+		title: 'Semakan Ketua Aktiviti', crumb: ['Perancangan Belanjawan', 'Perbelanjaan Mengurus (OE)'],
+		prev: ['Permohonan Peruntukan OE', 'guide'], next: 'Semakan Pengurus Program',
+		toc: [['mohon', 'Permohonan Semakan kepada Ketua Aktiviti'], ['semak', 'Semakan Aktiviti']],
+		body: `
+<h2 id="mohon">Permohonan Semakan kepada Ketua Aktiviti</h2>
+${field('Penyedia Aktiviti')}
+${caution('Pra-syarat', '<ol><li>Jumlah dipohon aktiviti telah dimasukkan dan tidak melebihi siling indikatif</li><li>Bilangan perjawatan telah dimasukkan</li></ol>')}
+${langkah}
+<ol>
+<li>Klik ${ui('Aktiviti')} pada <em>Sidebar</em></li>
+<li>Pilih aktiviti yang berkaitan</li>
+<li>Klik ${ui('Belanjawan')} pada sudut kanan atas halaman aktiviti
+${img('aktiviti-halaman.png', 'Halaman aktiviti dengan butang Belanjawan')}</li>
+<li>Klik butang ${ui('Semakan')}</li>
+<li>Klik butang ${ui('Maklum semak')}</li>
+<li>Pastikan mesej ${ui('Berjaya')} dipaparkan di bawah halaman</li>
+</ol>
+${outcome('Ketua Aktiviti akan menerima notifikasi dalam sistem untuk membuat semakan')}
+<h2 id="semak">Semakan Aktiviti</h2>
+${field('Ketua Aktiviti')}
+${caution('Pra-syarat', '<ol><li>Jumlah dipohon aktiviti telah dimasukkan dan tidak melebihi siling indikatif</li><li>Bilangan perjawatan telah dimasukkan</li></ol>')}
+${langkah}
+<ol>
+<li>Klik ${ui('Aktiviti')} pada <em>Sidebar</em></li>
+<li>Pilih aktiviti yang berkaitan</li>
+</ol>`,
+	},
+	rumusan: {
+		title: 'Rumusan', crumb: ['Panduan Permulaan'],
+		prev: null, next: 'Log Masuk & Keselamatan Akaun',
+		toc: [['pengenalan', 'Pengenalan'], ['ciri', 'Ciri-Ciri Utama'], ['fasa', 'Fasa Utama']],
+		body: `
+<h2 id="pengenalan">Pengenalan</h2>
+<p>Sistem MyBelanjawan adalah sebuah aplikasi yang dibangunkan untuk memudahkan penyediaan bajet dan belanjawan tahunan secara sistematik. Ia direka khusus untuk membantu kementerian dan agensi kerajaan dalam proses perancangan, pengurusan, dan penilaian bajet dengan lebih cekap.</p>
+<h2 id="ciri">Ciri-Ciri Utama</h2>
+<ol class="leads">
+<li><p><strong>Penyediaan Anggaran</strong><br>Menyediakan anggaran perbelanjaan mengurus dan anggaran perbelanjaan pembangunan secara mudah dan teratur.</p></li>
+<li><p><strong>Penyediaan Kerangka Prestasi</strong><br>Membolehkan perancangan kerangka prestasi bagi peringkat nasional, kementerian, program, dan aktiviti untuk memastikan pencapaian yang strategik.</p></li>
+<li><p><strong>Penjanaan Buku Belanjawan:</strong><br>Membolehkan pengguna menjana buku belanjawan kementerian untuk memudahkan proses menyemak bajet. Kemudiannya menjana buku belanjawan secara keseluruhan untuk pembentangan di Parlimen.</p></li>
+<li><p><strong>Laporan Belanjawan:</strong><br>Menyediakan pelbagai laporan bajet bagi memudahkan proses analisis dan pengurusan maklumat kewangan.</p></li>
+</ol>
+<h2 id="fasa">Fasa Utama</h2>
+<ol class="leads">
+<li><p><strong>Fasa Perancangan</strong><br>Fasa ini melibatkan penyediaan dan perancangan bajet serta kerangka prestasi bagi memastikan keperluan kewangan dirancang dengan baik.</p></li>
+<li><p><strong>Fasa Pemantauan</strong><br>Selepas perancangan selesai, fasa ini digunakan untuk menilai pencapaian KPI outcome yang telah ditetapkan, memastikan setiap objektif dipenuhi dengan berkesan.</p></li>
+</ol>`,
+	},
+	notfound: {
+		title: '404', crumb: [], prev: null, next: null, toc: [],
+		body: `<div class="nf"><p>Halaman tidak dijumpai. Semak URL atau cuba gunakan bar carian.</p></div>`,
+	},
+};
+
+function pagerLink(v, cls, label, icon) {
+	if (!v) return '';
+	const [t, id] = Array.isArray(v) ? v : [v, null];
+	const inner = cls === 'prev'
+		? `${icon}<span><small>${label}</small><b>${t}</b></span>`
+		: `<span><small>${label}</small><b>${t}</b></span>${icon}`;
+	return `<a class="${cls}" href="${id ? '?screen=' + id : '#'}" rel="${cls}">${inner}</a>`;
+}
+
+function renderPage(id) {
+	const p = PAGES[id];
+	document.title = (id === "notfound" ? "404" : p.title) + ' | MyBelanjawan';
+	const crumb = p.crumb.length ? `<p class="crumb">${p.crumb.map(c => `<span>${c}</span>`).join('')}</p>` : '';
+	const pager = (p.prev || p.next)
+		? `<nav class="pager" aria-label="Halaman lain">${pagerLink(p.prev, 'prev', 'Sebelumnya', I.left)}${pagerLink(p.next, 'next', 'Seterusnya', I.right)}</nav>` : '';
+	document.getElementById('content').innerHTML = `${crumb}<h1 class="title" id="_top">${p.title}</h1>${p.body}${pager}`;
+
+	const toc = document.getElementById('toc'), bar = document.getElementById('tocbar');
+	if (!p.toc.length) { toc.innerHTML = ''; bar.innerHTML = ''; bar.style.display = 'none'; return; }
+	bar.style.display = '';
+	const items = p.toc.map(([h, t]) => `<li><a href="#${h}" data-h="${h}">${t}</a></li>`).join('');
+	toc.innerHTML = `<h2 id="toc-h">Di halaman ini</h2><ul><li><a href="#_top" data-h="_top">Gambaran keseluruhan</a></li>${items}</ul>`;
+	bar.innerHTML = `<details><summary><b>Di halaman ini</b><span id="tocCur">Gambaran keseluruhan</span>${I.chevD}</summary><ul><li><a href="#_top" data-h="_top">Gambaran keseluruhan</a></li>${items}</ul></details>`;
+	bar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => bar.querySelector('details').open = false));
+}
+
+/* scroll spy: the current section carries the mark */
+function spy() {
+	const heads = [...document.querySelectorAll('#content h1, #content h2[id]')];
+	let cur = '_top';
+	for (const h of heads) if (h.getBoundingClientRect().top < 140) cur = h.id;
+	document.querySelectorAll('[data-h]').forEach(a => a.toggleAttribute('aria-current', false));
+	document.querySelectorAll(`[data-h="${cur}"]`).forEach(a => a.setAttribute('aria-current', 'true'));
+	const label = document.querySelector(`#toc [data-h="${cur}"]`);
+	const tc = document.getElementById('tocCur'); if (tc && label) tc.textContent = label.textContent;
+	document.getElementById('top').classList.toggle('scrolled', scrollY > 4);
+}
+addEventListener('scroll', spy, { passive: true });
+
+/* ---------- Search (Pagefind, faked) ---------- */
+const RESULTS = [
+	{ t: 'Semakan BRO', tag: 'Bahagian: Perbelanjaan Mengurus (OE)', subs: [
+		['Permohonan Semakan kepada <mark>BRO</mark>', 'Peranan: ABRO. Pra-syarat … klik butang <mark>Semakan</mark> untuk menghantar permohonan kepada <mark>BRO</mark>'],
+		['<mark>Semakan BRO</mark>', 'Peranan: <mark>BRO</mark>. Pra-syarat …'],
+		['Mohon Pindaan <mark>BRO</mark>', 'Peranan: TPBN Sektor …']] },
+	{ t: 'Semakan BRO', tag: 'Bahagian: Perbelanjaan Pembangunan (DE)', subs: [
+		['Permohonan Semakan kepada <mark>BRO</mark>', 'Peranan: ABRO. Pra-syarat …'],
+		['<mark>Semakan BRO</mark>', 'Peranan: <mark>BRO</mark>. Pra-syarat …']] },
+	{ t: 'Semakan TPBN Sektor', tag: 'Bahagian: Perbelanjaan Mengurus (OE)', subs: [
+		['<mark>Semakan</mark> TPBN Sektor', 'Dokumen yang telah disemak oleh <mark>BRO</mark> …']] },
+];
+function renderSearch(state) {
+	const q = document.getElementById('q'), body = document.getElementById('sBody'), clear = document.getElementById('qClear');
+	if (state === 'empty') { q.value = ''; body.innerHTML = ''; }
+	if (state === 'searching') { q.value = 'semakan bro'; body.innerHTML = '<p class="s-msg">Mencari semakan bro...</p>'; }
+	if (state === 'zero') { q.value = 'perolehan'; body.innerHTML = '<p class="s-msg">Tiada hasil untuk perolehan</p>'; }
+	if (state === 'results') {
+		q.value = 'semakan bro';
+		body.innerHTML = `<p class="s-msg">${RESULTS.length} hasil untuk semakan bro</p>` + RESULTS.map(r => `
+			<div class="s-result"><a href="#"><span class="s-title">${r.t}</span><span class="s-tag">${r.tag}</span></a>
+			${r.subs.map(([h, ex]) => `<a class="s-sub" href="#"><span class="s-h">${h}</span><span class="s-ex">${ex}</span></a>`).join('')}</div>`).join('') +
+			'<button class="s-more" type="button">Papar lebih banyak hasil</button>';
+	}
+	clear.hidden = !q.value;
+}
+
+/* ---------- Screens and states ---------- */
+const SCREENS = {
+	guide: { label: 'Step guide: Permohonan Peruntukan OE', states: { default: 'Default', 'toc-open': 'Di halaman ini open (phone/tablet)', 'menu-open': 'Menu open (phone)', 'long-nav': 'Long sidebar (all groups open)' } },
+	semakan: { label: 'Step guide with Pra-syarat: Semakan Ketua Aktiviti', states: { default: 'Default' } },
+	rumusan: { label: 'Overview: Rumusan', states: { default: 'Default' } },
+	search: { label: 'Search dialog', states: { results: 'Results', searching: 'Searching', zero: 'No results', empty: 'Just opened' } },
+	notfound: { label: '404', states: { default: 'Default' } },
+};
+const params = new URLSearchParams(location.search);
+let screen = SCREENS[params.get('screen')] ? params.get('screen') : 'guide';
+let nav = ['now', 'a', 'b', 'c'].includes(params.get('nav')) ? params.get('nav') : 'c';
+let state = SCREENS[screen].states[params.get('state')] ? params.get('state') : Object.keys(SCREENS[screen].states)[0];
+
+function setMenu(open) {
+	document.body.classList.toggle('menu-open', open);
+	const b = document.getElementById('menuBtn');
+	b.innerHTML = open ? I.close : I.menu; b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Tutup menu' : 'Menu');
+}
+function openSearch(open, st = 'empty') {
+	document.getElementById('search').classList.toggle('open', open);
+	if (open) { renderSearch(st); setTimeout(() => document.getElementById('q').focus(), 0); }
+}
+
+function render() {
+	document.body.classList.remove('nav-a', 'nav-b', 'nav-c'); if (nav !== 'now') document.body.classList.add('nav-' + nav);
+	const page = screen === 'search' ? 'guide' : screen;
+	renderSide(page, state === 'long-nav');
+	renderPage(page);
+	setMenu(state === 'menu-open');
+	const tb = document.querySelector('#tocbar details'); if (tb) tb.open = state === 'toc-open';
+	openSearch(screen === 'search', state);
+	spy();
+	const notes = { 'menu-open': 'Phone only: view below 800px.', 'toc-open': 'Phone and tablet only: view below 1152px.' };
+	document.getElementById('pNote').textContent = notes[state] || '';
+}
+
+const pS = document.getElementById('pScreen'), pT = document.getElementById('pState');
+pS.innerHTML = Object.entries(SCREENS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+function fillStates() { pT.innerHTML = Object.entries(SCREENS[screen].states).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); pS.value = screen; pT.value = state; document.getElementById('pNav').value = nav; }
+function go() { history.replaceState(null, '', `?screen=${screen}&state=${state}` + (nav !== 'c' ? `&nav=${nav}` : '')); fillStates(); render(); scrollTo(0, 0); }
+pS.onchange = () => { screen = pS.value; state = Object.keys(SCREENS[screen].states)[0]; go(); };
+pT.onchange = () => { state = pT.value; go(); };
+document.getElementById('pNav').onchange = e => { nav = e.target.value; go(); };
+document.getElementById('pToggle').onclick = () => document.getElementById('proto').classList.toggle('open');
+
+/* behaviour the real site has */
+document.getElementById('menuBtn').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+document.querySelectorAll('[data-open-search]').forEach(b => b.onclick = () => openSearch(true, 'empty'));
+document.getElementById('sCancel').onclick = () => openSearch(false);
+document.getElementById('search').addEventListener('click', e => { if (e.target.id === 'search') openSearch(false); });
+document.getElementById('q').addEventListener('input', e => {
+	const raw = e.target.value, v = raw.trim().toLowerCase();
+	renderSearch(!v ? 'empty' : /bro|semak/.test(v) ? 'results' : 'zero');
+	e.target.value = raw;
+	document.getElementById('qClear').hidden = !raw;
+	const msg = document.querySelector('#sBody .s-msg'), safe = raw.replace(/[<&]/g, '');
+	if (msg) msg.textContent = /bro|semak/.test(v) ? `${RESULTS.length} hasil untuk ${safe}` : `Tiada hasil untuk ${safe}`;
+});
+document.getElementById('qClear').onclick = () => { renderSearch('empty'); document.getElementById('q').focus(); };
+addEventListener('keydown', e => {
+	if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(true, 'empty'); }
+	if (e.key === 'Escape') { openSearch(false); setMenu(false); }
+});
+
+fillStates(); render();
+</script>
+</body>
+</html>

@@ -1,8 +1,7 @@
 ---
 // Standalone "start" section, like the legacy Fumadocs /start/*: the login & 2FA
-// pages on their own, with a sidebar listing only those pages. Content is reused
-// from docs/permulaan/ so there is a single source; these copies stay out of
-// search so results don't show each page twice.
+// pages on their own, with a sidebar listing only those pages. Content lives in
+// the `start` collection (src/content/start/) and is not part of the main docs.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getEntry, render } from 'astro:content';
 import { permulaan } from '../../permulaan.mjs';
@@ -13,12 +12,12 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const entry = await getEntry('docs', `docs/permulaan/${slug}`);
-if (!entry) throw new Error(`Missing docs/permulaan/${slug}`);
+const entry = await getEntry('start', slug);
+if (!entry) throw new Error(`Missing src/content/start/${slug}.mdx`);
 const { Content, headings } = await render(entry);
 
 const titles = await Promise.all(
-	permulaan.map(async (s) => (await getEntry('docs', `docs/permulaan/${s}`))?.data.title ?? s),
+	permulaan.map(async (s) => (await getEntry('start', s))?.data.title ?? s),
 );
 const sidebar = [
 	{
@@ -29,7 +28,7 @@ const sidebar = [
 ---
 
 <StarlightPage
-	frontmatter={{ title: entry.data.title, description: entry.data.description, pagefind: false }}
+	frontmatter={{ title: entry.data.title, description: entry.data.description }}
 	headings={headings}
 	sidebar={sidebar}
 >

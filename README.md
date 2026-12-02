@@ -10,7 +10,7 @@ npm run build    # output in dist/
 ```
 
 - Pages live in `src/content/docs/docs/` (served at `/docs/...`), with images in an `images/` folder next to each section.
-- Login & 2FA pages live in `docs/permulaan/` (in the main sidebar). They are also served at `/start/*` with a sidebar listing only those pages, like the legacy site (`src/pages/start/[slug].astro`, list in `src/permulaan.mjs`; kept out of search).
+- Login & 2FA pages live in `src/content/start/` (a separate `start` collection, not in the main docs). They are served only at `/start/*` with a sidebar listing just those pages, like the legacy site (`src/pages/start/[slug].astro`, order in `src/permulaan.mjs`). Old `/docs/permulaan/*` URLs redirect there.
 - The sidebar is defined by hand in `astro.config.mjs`.
 - Starlight has no built-in Malay UI strings; they are in `src/content/i18n/ms.json`.
 - Styling follows MYDS (Malaysia Government Design System): `src/styles/myds.css` maps the MYDS colour, type and radius tokens (from `../myds/packages/style` and `../budgetmaster`) onto Starlight's CSS variables. Fonts are self-hosted via Fontsource (Inter for all text; Poppins only for the page title, h1, h2 and the MyBelanjawan wordmark; Roboto Mono for code).

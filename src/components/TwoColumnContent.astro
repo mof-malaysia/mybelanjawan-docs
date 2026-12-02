@@ -18,13 +18,37 @@
 </div>
 
 <script>
-	// At the top of the page no heading is in Starlight's observer band yet, so the contents
-	// bar would show nothing. Seed it with the first entry (the overview).
-	addEventListener('DOMContentLoaded', () => {
-		requestAnimationFrame(() => {
-			const current = document.querySelector('mobile-starlight-toc .display-current');
-			const first = document.querySelector('mobile-starlight-toc .dropdown a');
-			if (current && first && !current.textContent) current.textContent = first.textContent;
+	// Starlight's contents observer only marks a heading once it is in a narrow band under
+	// the header. Below 800px the title and breadcrumb push the first heading out of that band,
+	// so at the top of the page nothing is current. Whenever the first section is still below
+	// the bar, the overview entry (the first link) is the current one.
+	const bar = document.querySelector('mobile-starlight-toc nav');
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('mobile-starlight-toc a')];
+	const label = document.querySelector('mobile-starlight-toc .display-current');
+	const firstSection = document.querySelector('.sl-markdown-content h2');
+	if (bar && links.length && firstSection) {
+		const update = () => {
+			const barBottom = bar.getBoundingClientRect().bottom;
+			if (barBottom === 0) return; // bar not shown at this width
+			const [overview] = links;
+			if (firstSection.getBoundingClientRect().top > barBottom + 32) {
+				links.forEach((a) => a.removeAttribute('aria-current'));
+				overview.setAttribute('aria-current', 'true');
+				if (label) label.textContent = overview.textContent;
+			} else if (links.filter((a) => a.hasAttribute('aria-current')).length > 1) {
+				overview.removeAttribute('aria-current'); // Starlight has taken over
+			}
+		};
+		update();
+		// Starlight marks a section after our scroll handler has run; keep only one entry current
+		const observer = new MutationObserver(() => {
+			const [overview] = links;
+			if (overview.hasAttribute('aria-current') && links.some((a) => a !== overview && a.hasAttribute('aria-current'))) {
+				overview.removeAttribute('aria-current');
+			}
 		});
-	});
+		links.forEach((a) => observer.observe(a, { attributes: true, attributeFilter: ['aria-current'] }));
+		addEventListener('scroll', update, { passive: true });
+		addEventListener('resize', update);
+	}
 </script>

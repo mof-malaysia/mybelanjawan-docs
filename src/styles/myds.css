@@ -213,10 +213,10 @@ html[data-has-toc] {
 @media (max-width: 49.99em) {
 	html[data-has-toc] {
 		--sl-mobile-toc-height: 0rem;
-		scroll-padding-top: calc(var(--sl-nav-height) + 5rem);
+		scroll-padding-top: calc(var(--sl-nav-height) + 6rem);
 	}
 	html[data-has-toc] .main-pane > main {
-		padding-top: 72px;
+		padding-top: 84px;
 	}
 }
 
@@ -675,15 +675,14 @@ h1#_top {
 	margin: 56px 0 16px;
 	counter-increment: section;
 }
-/* Heading and anchor link share a line instead of stacking */
+/* The anchor link sits at the end of the heading, out of the flow, so the text gets the full measure */
 .sl-markdown-content .sl-heading-wrapper:is(.level-h2, .level-h3) {
-	display: flex;
-	align-items: flex-start;
-	gap: 8px;
+	position: relative;
 }
 .sl-markdown-content .sl-heading-wrapper .sl-anchor-link {
-	flex: none;
-	margin-top: 4px;
+	position: absolute;
+	inset-inline-end: 0;
+	top: 4px;
 }
 .sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
 	margin-top: 0;
@@ -693,6 +692,8 @@ h1#_top {
 	align-items: flex-start;
 	gap: 12px;
 	margin: 0;
+	/* Starlight reserves room for the anchor icon here; ours is out of the flow */
+	padding-inline-end: 0;
 }
 .sl-markdown-content .sl-heading-wrapper.level-h2 h2::before {
 	content: counter(section, upper-alpha);
@@ -836,6 +837,12 @@ h1#_top {
 	border-radius: var(--myb-r-lg);
 	box-shadow: var(--myb-ring), 0 4px 16px rgb(15 23 42 / 0.06);
 }
+.sl-markdown-content .starlight-aside__content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--myb-r-lg);
+	box-shadow: var(--myb-ring), 0 4px 16px rgb(15 23 42 / 0.06);
+}
 .sl-markdown-content iframe {
 	width: 100%;
 	max-width: 100%;
@@ -858,7 +865,7 @@ h1#_top {
 	border-radius: var(--myb-r-lg);
 	background: var(--aside-wash);
 	color: var(--myb-ink-body);
-	font-size: 16px;
+	font-size: 15px;
 	line-height: 1.6;
 	max-width: var(--myb-measure);
 }
@@ -1016,7 +1023,7 @@ mobile-starlight-toc nav {
 }
 @media (max-width: 49.99em) {
 	mobile-starlight-toc nav {
-		top: calc(var(--sl-nav-height) + 12px);
+		top: calc(var(--sl-nav-height) + 24px);
 		inset-inline: calc(var(--myb-edge) + 18px);
 	}
 }
@@ -1034,6 +1041,7 @@ mobile-starlight-toc summary {
 	list-style: none;
 }
 mobile-starlight-toc summary:focus-visible {
+	border-radius: var(--myb-r-lg);
 	box-shadow: var(--myb-focus);
 }
 mobile-starlight-toc .toggle {
@@ -1368,8 +1376,14 @@ site-search button[data-close-modal]:focus-visible {
 #starlight__search .pagefind-ui__result-inner:has(> .pagefind-ui__result-title:focus-within) > .pagefind-ui__result-tags {
 	background: var(--myb-primary-wash);
 }
+/* A title with a tag row under it: the 2px ring wraps the pair (title: top and sides; tags: sides and bottom) */
 #starlight__search .pagefind-ui__result-title:has(~ .pagefind-ui__result-tags):focus-within {
-	box-shadow: none;
+	box-shadow: inset 2px 0 0 rgb(150 183 255 / 0.8), inset -2px 0 0 rgb(150 183 255 / 0.8),
+		inset 0 2px 0 rgb(150 183 255 / 0.8);
+}
+#starlight__search .pagefind-ui__result-inner:has(> .pagefind-ui__result-title:focus-within) > .pagefind-ui__result-tags {
+	box-shadow: inset 2px 0 0 rgb(150 183 255 / 0.8), inset -2px 0 0 rgb(150 183 255 / 0.8),
+		inset 0 -2px 0 rgb(150 183 255 / 0.8);
 }
 #starlight__search .pagefind-ui__result-link:focus,
 #starlight__search .pagefind-ui__result-link:focus-visible {

@@ -43,7 +43,9 @@ test('markdown unchanged', (t) => {
 	} catch {
 		return t.skip('origin/v2 not available');
 	}
-	execFileSync('git', ['diff', '--quiet', 'origin/v2', '--', DOCS]);
+	// Diff from where this branch left v2, so later content PRs don't fail this test
+	const base = execFileSync('git', ['merge-base', 'origin/v2', 'HEAD'], { encoding: 'utf8' }).trim();
+	execFileSync('git', ['diff', '--quiet', base, '--', DOCS]);
 });
 
 const pageFor = (mdx) => html(relative(join('src/content/docs'), mdx).replace(/\.mdx?$/, ''));

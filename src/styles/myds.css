@@ -1,94 +1,205 @@
 /*
- * MYDS (Malaysia Government Design System) theme for Starlight.
- * Tokens from ../myds/packages/style (color.css, light.css, dark.css, tailwind.config.css)
- * and the MyBelanjawan app (../budgetmaster/apps/frontend).
+ * "Borang, the filed form": theme for the MyBelanjawan user guide on Starlight.
+ * Tokens and rules come from DESIGN.md and .design/docs-look/design.md.
+ * Starlight's own rules sit in cascade layers, so these unlayered rules win.
  */
 
-/* ---------- Typography (all modes) ---------- */
+/* ---------- Tokens ---------- */
 :root {
-	--sl-font: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--myb-primary: #2563eb;
+	--myb-primary-deep: #1d4ed8;
+	--myb-primary-wash: #eff6ff;
+	--myb-primary-tint: #dbeafe;
+	--myb-desk: #f1f5f9;
+	--myb-sheet: #ffffff;
+	--myb-field: #f8fafc;
+	--myb-field-hover: #eef2f6;
+	--myb-ink: #18181b;
+	--myb-ink-body: #3f3f46;
+	--myb-ink-muted: #52525b;
+	--myb-bullet: #94a3b8;
+	--myb-divider-soft: #cbd5e1;
+
+	--myb-success-wash: #f0fdf4;
+	--myb-success-line: #bbf7d0;
+	--myb-success-ink: #15803d;
+	--myb-caution-wash: #fefce8;
+	--myb-caution-line: #fde68a;
+	--myb-caution-ink: #a16207;
+	--myb-note-wash: #eff6ff;
+	--myb-note-line: #c2d5ff;
+	--myb-note-ink: #1d4ed8;
+	--myb-danger-wash: #fef2f2;
+	--myb-danger-line: #fecaca;
+	--myb-danger-ink: #b91c1c;
+
+	--myb-r-sm: 6px;
+	--myb-r-md: 10px;
+	--myb-r-lg: 12px;
+	--myb-r-xl: 16px;
+
+	--myb-shadow-sheet: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 32px rgb(15 23 42 / 0.05);
+	--myb-shadow-raised: 0 1px 3px rgb(15 23 42 / 0.08);
+	--myb-ring: 0 0 0 1px rgb(15 23 42 / 0.07);
+	--myb-shadow-header: 0 1px 0 rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04);
+	--myb-shadow-dialog: 0 2px 6px rgb(0 0 0 / 0.05), 0 12px 50px rgb(0 0 0 / 0.12);
+	--myb-focus: 0 0 0 3px rgb(150 183 255 / 0.6);
+
+	--myb-measure: 72ch;
+	--myb-step-col: 40px;
+
+	--myb-font: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--myb-font-wordmark: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+	/* Starlight */
+	--sl-font: var(--myb-font);
 	--sl-font-mono: 'Roboto Mono Variable', 'Roboto Mono', ui-monospace, monospace;
-	--myds-font-heading: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-
-	/* MYDS heading scale: heading-sm/xs/2xs on mobile */
-	--sl-text-h1: 1.875rem;
-	--sl-text-h2: 1.5rem;
-	--sl-text-h3: 1.25rem;
-	--sl-text-h4: 1.125rem;
-	--sl-text-h5: 1rem;
+	--sl-line-height: 1.65;
 	--sl-line-height-headings: 1.3;
+	--sl-text-h1: clamp(1.875rem, 1.4rem + 1.2vw, 2.25rem);
+	--sl-text-h2: 1.25rem;
+	--sl-text-h3: 1.125rem;
+	--sl-text-h4: 1rem;
+	--sl-text-h5: 1rem;
 
-	--myds-radius-sm: 6px;
+	/* Legacy aliases still used by rules further down; each section moves to --myb-* in its step */
+	--myds-radius-sm: var(--myb-r-sm);
 	--myds-radius: 8px;
-	--myds-radius-lg: 12px;
-	--myds-shadow-button: 0 1px 3px 0 rgb(0 0 0 / 0.07);
-	--myds-shadow-card: 0 2px 6px 0 rgb(0 0 0 / 0.05), 0 6px 24px 0 rgb(0 0 0 / 0.05);
+	--myds-radius-lg: var(--myb-r-lg);
+	--myds-shadow-button: var(--myb-shadow-raised);
+	--myds-card-shadow: var(--myb-shadow-sheet);
+	--myds-font-heading: var(--myb-font-wordmark);
 }
 
 @media (min-width: 50em) {
 	:root {
-		/* heading-md/sm/xs on desktop */
-		--sl-text-h1: 2.25rem;
-		--sl-text-h2: 1.875rem;
-		--sl-text-h3: 1.5rem;
-		--sl-text-h4: 1.25rem;
+		--sl-text-h2: 1.5rem;
 	}
 }
 
-/* ---------- Colours — MYDS light.css (light theme only) ---------- */
+/* ---------- Colours (light theme only) ---------- */
 :root[data-theme='light'] {
 	color-scheme: light;
 
-	--sl-color-accent-low: #dbeafe; /* primary-100 */
-	--sl-color-accent: #2563eb; /* primary-600 */
-	--sl-color-accent-high: #1d4ed8; /* primary-700 */
+	--sl-color-accent-low: var(--myb-primary-tint);
+	--sl-color-accent: var(--myb-primary);
+	--sl-color-accent-high: var(--myb-primary-deep);
 
-	--sl-color-white: #18181b; /* gray-900 = txt-black-900 */
-	--sl-color-gray-1: #27272a; /* gray-800 */
-	--sl-color-gray-2: #3f3f46; /* gray-700 = txt-black-700 */
-	--sl-color-gray-3: #6b6b74; /* gray-500 = txt-black-500 */
-	--sl-color-gray-4: #a1a1aa; /* gray-400 */
-	--sl-color-gray-5: #e4e4e7; /* gray-200 = otl-gray-200 */
-	--sl-color-gray-6: #f4f4f5; /* gray-100 = bg-washed */
-	--sl-color-gray-7: #fafafa; /* gray-50 */
-	--sl-color-black: #ffffff; /* bg-white */
+	--sl-color-white: var(--myb-ink);
+	--sl-color-gray-1: var(--myb-ink);
+	--sl-color-gray-2: var(--myb-ink-body);
+	--sl-color-gray-3: var(--myb-ink-muted);
+	--sl-color-gray-4: var(--myb-bullet);
+	--sl-color-gray-5: var(--myb-divider-soft);
+	--sl-color-gray-6: var(--myb-field);
+	--sl-color-gray-7: var(--myb-field);
+	--sl-color-black: var(--myb-sheet);
 
-	--sl-color-bg-nav: #ffffff;
-	--sl-color-bg-sidebar: #fafafa; /* bg-gray-50 */
-	--sl-color-hairline-light: #f4f4f5;
-	--sl-color-hairline: #e4e4e7; /* otl-gray-200 */
-	--sl-color-hairline-shade: #d4d4d8;
-	--sl-color-bg-inline-code: #f4f4f5;
+	--sl-color-bg: var(--myb-desk);
+	--sl-color-bg-nav: var(--myb-desk);
+	--sl-color-bg-sidebar: var(--myb-desk);
+	--sl-color-bg-inline-code: var(--myb-desk);
+	--sl-color-hairline-light: transparent;
+	--sl-color-hairline: transparent;
+	--sl-color-hairline-shade: transparent;
 
-	--myds-info-bg: #eff6ff; /* primary-50 */
-	--myds-info-border: #c2d5ff; /* primary-200 */
-	--myds-info-txt: #2563eb; /* primary-600 */
-	--myds-success-bg: #f0fdf4;
-	--myds-success-border: #bbf7d0;
-	--myds-success-txt: #15803d; /* success-700 */
-	--myds-warning-bg: #fefce8;
-	--myds-warning-border: #fef08a;
-	--myds-warning-txt: #a16207; /* warning-700 */
-	--myds-danger-bg: #fef2f2;
-	--myds-danger-border: #fecaca;
-	--myds-danger-txt: #b91c1c; /* danger-700 */
-
-	--myds-card-shadow: var(--myds-shadow-card);
+	--myds-info-bg: var(--myb-note-wash);
+	--myds-info-border: var(--myb-note-line);
+	--myds-info-txt: var(--myb-note-ink);
+	--myds-success-bg: var(--myb-success-wash);
+	--myds-success-border: var(--myb-success-line);
+	--myds-success-txt: var(--myb-success-ink);
+	--myds-warning-bg: var(--myb-caution-wash);
+	--myds-warning-border: var(--myb-caution-line);
+	--myds-warning-txt: var(--myb-caution-ink);
+	--myds-danger-bg: var(--myb-danger-wash);
+	--myds-danger-border: var(--myb-danger-line);
+	--myds-danger-txt: var(--myb-danger-ink);
 }
 
-/* ---------- Headings ---------- */
-/* Poppins only for large display headings (page title, h1, h2), as on the MYDS docs site;
-   everything else, h3 and below included, stays Inter. The site title wordmark is in
-   components/SiteTitle.astro. */
-.sl-markdown-content :is(h1, h2),
+/* ---------- Base ---------- */
+html {
+	background: var(--myb-desk);
+}
+
+body {
+	background: var(--myb-desk);
+	color: var(--myb-ink-body);
+	font: 400 16px / 1.65 var(--myb-font);
+	font-feature-settings: 'cv11';
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--myb-primary-tint);
+	color: var(--myb-ink);
+}
+
+/* One focus ring instead of the browser outline */
+:focus-visible {
+	outline: none;
+	box-shadow: var(--myb-focus);
+	border-radius: var(--myb-r-sm);
+}
+
+/* ---------- Headings: Inter throughout (only the wordmark is Poppins) ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--myb-font);
+	color: var(--myb-ink);
+	text-wrap: balance;
+	overflow-wrap: anywhere;
+}
+
+.sl-markdown-content h1,
 h1#_top {
-	font-family: var(--myds-font-heading);
-	font-weight: 600;
-	letter-spacing: -0.01em;
+	font-size: var(--sl-text-h1);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.022em;
 }
 
-.sl-markdown-content :is(h3, h4, h5, h6) {
+.sl-markdown-content h2 {
+	font-size: var(--sl-text-h2);
+	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: -0.017em;
+}
+
+.sl-markdown-content h3 {
+	font-size: var(--sl-text-h3);
 	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sl-markdown-content :is(h4, h5, h6) {
+	font-weight: 600;
+}
+
+/* ---------- No lines ---------- */
+.header,
+.sidebar-pane,
+.right-sidebar,
+.content-panel + .content-panel,
+mobile-starlight-toc nav,
+mobile-starlight-toc summary,
+mobile-starlight-toc .dropdown {
+	border: 0;
+}
+
+/* ---------- Motion: colour, shadow and chevron rotation only ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 /* ---------- Sidebar (budgetmaster nav: rounded-lg, text-sm, font-medium) ---------- */

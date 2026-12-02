@@ -1,5 +1,5 @@
-// Login & 2FA pages, in sidebar order. Shared by the main docs sidebar
-// (astro.config.mjs) and the standalone /start/* section (src/pages/start/).
+// Login & 2FA pages, in sidebar order, for the standalone /start/* section
+// (src/pages/start/). Each slug is a file in src/content/start/.
 export const permulaan = [
 	'logmasuk-emel',
 	'logmasuk-mygovuc',

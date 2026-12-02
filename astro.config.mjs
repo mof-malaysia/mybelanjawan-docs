@@ -8,7 +8,6 @@ import { permulaan } from './src/permulaan.mjs';
 /** Build sidebar links under `docs/<dir>/` in the given order. */
 const pages = (dir, slugs) => slugs.map((s) => `docs/${dir ? `${dir}/` : ''}${s}`);
 
-
 // https://astro.build/config
 export default defineConfig({
 	markdown: {
@@ -18,6 +17,8 @@ export default defineConfig({
 		'/': '/docs/rumusan',
 		// /start/* is a standalone login & 2FA section (src/pages/start/), as on the legacy site
 		'/start': '/start/logmasuk-emel',
+		// Old /docs/permulaan/* URLs; these pages now live only under /start/*
+		...Object.fromEntries(permulaan.map((s) => [`/docs/permulaan/${s}`, `/start/${s}`])),
 	},
 	integrations: [
 		starlight({
@@ -46,7 +47,6 @@ export default defineConfig({
 					label: 'Panduan Permulaan',
 					items: [
 						...pages('', ['rumusan', 'logmasuk']),
-						{ label: 'Log Masuk & 2FA', collapsed: true, items: pages('permulaan', permulaan) },
 						...pages('', ['panduan-navigasi', 'video-panduan-pengguna']),
 					],
 				},

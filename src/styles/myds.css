@@ -692,8 +692,6 @@ h1#_top {
 	align-items: flex-start;
 	gap: 12px;
 	margin: 0;
-	/* Starlight reserves room for the anchor icon here; ours is out of the flow */
-	padding-inline-end: 0;
 }
 .sl-markdown-content .sl-heading-wrapper.level-h2 h2::before {
 	content: counter(section, upper-alpha);
@@ -713,6 +711,18 @@ h1#_top {
 .sl-markdown-content .sl-heading-wrapper.level-h3 {
 	max-width: var(--myb-measure);
 	margin: 32px 0 10px;
+}
+/* The design has no anchor icon on phones (it would also cover the end of each heading line on
+   touch screens), so the heading text takes the full width there. On larger screens Starlight's
+   end padding keeps the icon clear of the text. */
+@media (max-width: 49.99em), (hover: none) {
+	.sl-markdown-content .sl-anchor-link {
+		display: none;
+	}
+	.sl-markdown-content .sl-heading-wrapper h2,
+	.sl-markdown-content .sl-heading-wrapper h3 {
+		padding-inline-end: 0;
+	}
 }
 @media (max-width: 49.99em) {
 	.sl-markdown-content .sl-heading-wrapper.level-h2 {

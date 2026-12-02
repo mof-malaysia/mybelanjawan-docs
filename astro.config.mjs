@@ -36,6 +36,7 @@ export default defineConfig({
 				SiteTitle: './src/components/SiteTitle.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
+				TwoColumnContent: './src/components/TwoColumnContent.astro',
 			},
 			expressiveCode: { themes: ['starlight-light'] },
 			locales: {

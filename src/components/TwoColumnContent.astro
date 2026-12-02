@@ -1,0 +1,18 @@
+---
+// Starlight's TwoColumnContent, with the contents column after the page in the DOM.
+// Tab order is then: content, prev/next (inside the sheet), contents. The layout is
+// unchanged: the page is a flex row and the contents column is fixed beside the sheet.
+---
+
+<div class="two-col">
+	<div class="main-pane"><slot /></div>
+	{
+		Astro.locals.starlightRoute.toc && (
+			<aside class="right-sidebar-container print:hidden">
+				<div class="right-sidebar">
+					<slot name="right-sidebar" />
+				</div>
+			</aside>
+		)
+	}
+</div>

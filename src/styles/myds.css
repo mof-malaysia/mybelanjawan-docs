@@ -191,6 +191,117 @@ mobile-starlight-toc .dropdown {
 	border: 0;
 }
 
+/* ---------- Shell: desk, one sheet, three centred columns ---------- */
+:root {
+	--sl-nav-height: 3.75rem;
+	--sl-sidebar-width: 18rem; /* 288px */
+	--sl-mobile-toc-height: 0rem;
+	--myb-col-toc: 208px;
+	--myb-gap: 12px;
+	/* Space left of the three-column block; grows once the window passes 1392px */
+	--myb-edge: 12px;
+	--myb-sheet-left: var(--myb-edge);
+}
+
+@media (min-width: 50em) {
+	:root {
+		--sl-nav-height: 4rem;
+		--myb-gap: 24px;
+		--myb-edge: 24px;
+		--myb-sheet-left: calc(var(--myb-edge) + var(--sl-sidebar-width) + var(--myb-gap));
+	}
+}
+
+@media (min-width: 72em) {
+	:root {
+		--myb-edge: max(24px, (100% - 1344px) / 2);
+	}
+}
+
+/* Starlight's mobile contents bar adds its own height under the header */
+html[data-has-toc] {
+	--sl-mobile-toc-height: 3.5rem;
+}
+@media (min-width: 72em) {
+	html[data-has-toc] {
+		--sl-mobile-toc-height: 0rem;
+	}
+}
+
+@media (min-width: 50em) {
+	.sidebar-pane {
+		inset-inline-start: var(--myb-edge);
+		width: var(--sl-sidebar-width);
+		background: transparent;
+	}
+}
+
+.main-frame {
+	padding-inline: var(--myb-edge);
+}
+@media (min-width: 50em) {
+	[data-has-sidebar] .main-frame {
+		padding-inline: var(--myb-sheet-left) var(--myb-edge);
+	}
+}
+
+.two-col {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--myb-gap);
+}
+
+.main-pane {
+	flex: 1 1 0;
+	min-width: 0;
+	max-width: 800px;
+	isolation: isolate;
+}
+
+.right-sidebar-container {
+	display: none;
+}
+@media (min-width: 72em) {
+	.right-sidebar-container {
+		display: block;
+		flex: none;
+		width: var(--myb-col-toc);
+	}
+	.right-sidebar {
+		position: fixed;
+		top: var(--sl-nav-height);
+		width: var(--myb-col-toc);
+		max-height: calc(100vh - var(--sl-nav-height));
+		overflow-y: auto;
+		scrollbar-width: none;
+		padding: 0;
+	}
+}
+
+/* The sheet */
+.main-pane > main {
+	min-height: calc(100vh - var(--sl-nav-height) - var(--myb-gap));
+	padding: 24px 18px 32px;
+	background: var(--myb-sheet);
+	border-radius: 14px;
+	box-shadow: var(--myb-shadow-sheet);
+}
+@media (min-width: 50em) {
+	.main-pane > main {
+		padding: clamp(28px, 3vw, 44px) clamp(20px, 3.5vw, 56px) clamp(32px, 4vw, 56px);
+		border-radius: var(--myb-r-xl);
+	}
+}
+
+/* The sheet is its own panel: Starlight's panel padding, width cap and row gaps go */
+.main-pane .content-panel {
+	padding: 0;
+}
+.main-pane .sl-container {
+	max-width: none;
+	margin-inline: 0;
+}
+
 /* ---------- Motion: colour, shadow and chevron rotation only ---------- */
 @media (prefers-reduced-motion: reduce) {
 	*,

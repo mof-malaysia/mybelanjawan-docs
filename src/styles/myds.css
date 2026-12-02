@@ -259,14 +259,16 @@ html[data-has-toc] {
 	isolation: isolate;
 }
 
+/* Below 1152px the column has no width, but it still holds the fixed contents bar */
 .right-sidebar-container {
-	display: none;
+	width: 0;
+	margin-inline-start: calc(-1 * var(--myb-gap));
 }
 @media (min-width: 72em) {
 	.right-sidebar-container {
-		display: block;
 		flex: none;
 		width: var(--myb-col-toc);
+		margin-inline-start: 0;
 	}
 	.right-sidebar {
 		position: fixed;

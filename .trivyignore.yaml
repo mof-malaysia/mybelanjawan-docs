@@ -1,0 +1,16 @@
+# Stores silenced Trivy vulnerability findings. Each finding can be either temporarily or permanently silenced.
+#
+# To temporarily silence a vulnerability, add the vulnerability ID and an expired_at date.
+# Recommended to provide a statement why it's added into .trivyignore
+# Example:
+# vulnerabilities:
+#   - id: GHSA-r277-6w6q-xmqw
+#     statement: kin-openapi is used by the oapi-codegen build tool only and is not linked into the binary.
+#     expired_at: 2027-02-11
+#
+# To permanently silence a vulnerability, add the vulnerability ID without expired_at.
+# Must add a statement why the vulnerability is permanently ignored.
+# Example: 
+# vulnerabilities:
+#   - id: GHSA-r277-6w6q-xmqw
+#     statement: kin-openapi is used by the oapi-codegen build tool only and is not linked into the binary.

@@ -1,0 +1,27 @@
+name: Trivy scan on PR
+
+# Fails on fixable CRITICAL/HIGH vulns or committed secrets; settings in trivy.yaml.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # Daily, to catch new CVEs in existing deps.
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Only cancel in-progress scans for pull requests
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  trivy:
+    uses: mof-malaysia/ft-trivy-action/.github/workflows/trivy.yml@15a41f72a98d73bc1743ad14858739d914071993  # v1.0.0
+    permissions:
+      contents: read
+      pull-requests: write
